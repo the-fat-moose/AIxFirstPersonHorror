@@ -12,6 +12,12 @@ namespace Moose {
         public float xSensitivity = 30f;
         public float ySensitivity = 30f;
 
+        private void Awake()
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
         // receive inputs from InputManager.cs and apply them to the camera rotation
         public void ProcessLook(Vector2 input)
         {

@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 4945697742065638142}
   - component: {fileID: 5010893298751692870}
   - component: {fileID: 7464730177962434600}
+  - component: {fileID: 3775241884390502233}
+  - component: {fileID: 1475619152808645639}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -144,9 +146,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8133ea3b7a6db66418f188d70d068d7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerMotor
+  walkSpeed: 5
   speed: 5
   gravity: -9.8
   jumpHeight: 1.5
+  sprintSpeed: 8
 --- !u!114 &7464730177962434600
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,6 +166,34 @@ MonoBehaviour:
   cam: {fileID: 1092043169564294998}
   xSensitivity: 30
   ySensitivity: 30
+--- !u!114 &3775241884390502233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3229801446506330291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66298807f666f7046b24cc8fa1a35418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerInteract
+  distance: 3
+  mask:
+    serializedVersion: 2
+    m_Bits: 64
+--- !u!114 &1475619152808645639
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3229801446506330291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 441e7d867b2a50a498f6f2ce18dcb23a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
 --- !u!1 &5998305017332977133
 GameObject:
   m_ObjectHideFlags: 0
