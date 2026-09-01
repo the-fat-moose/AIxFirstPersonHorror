@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 6740379266590150873}
   - component: {fileID: 5182856987905640407}
   - component: {fileID: 9070145402041983765}
+  - component: {fileID: 4945697742065638142}
+  - component: {fileID: 5010893298751692870}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -117,6 +119,31 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4945697742065638142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3229801446506330291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816969aca1f62c24897de4f72c847df7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.InputManager
+--- !u!114 &5010893298751692870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3229801446506330291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8133ea3b7a6db66418f188d70d068d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerMotor
+  speed: 5
 --- !u!1 &5998305017332977133
 GameObject:
   m_ObjectHideFlags: 0
