@@ -10,8 +10,8 @@ namespace Moose {
         public float speed = 5f;
 
         [Header("Gravity")]
-        private bool isGrounded;
         public float gravity = -9.8f;
+        private bool isGrounded;
 
         [Header("Jumping")]
         public float jumpHeight = 1.5f;

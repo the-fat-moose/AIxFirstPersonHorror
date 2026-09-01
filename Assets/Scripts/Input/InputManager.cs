@@ -8,6 +8,7 @@ namespace Moose {
         private PlayerInput.GameplayActions gameplayActions;
 
         private PlayerMotor motor;
+        private PlayerLook look;
 
         private void Awake()
         {
@@ -15,6 +16,7 @@ namespace Moose {
             gameplayActions = playerInput.Gameplay;
 
             motor = GetComponent<PlayerMotor>();
+            look = GetComponent<PlayerLook>();
 
             // subscribe to the jump action
             gameplayActions.Jump.performed += ctx => motor.Jump();
@@ -34,6 +36,12 @@ namespace Moose {
         {
             // tell the playerMotor to move using the value from the movement action
             motor.ProcessMove(gameplayActions.Movement.ReadValue<Vector2>());
+        }
+
+        private void LateUpdate()
+        {
+            // tell the playerLook to rotate using the value from the look action
+            look.ProcessLook(gameplayActions.Look.ReadValue<Vector2>());
         }
     }
 }
