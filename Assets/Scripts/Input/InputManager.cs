@@ -5,7 +5,7 @@ namespace Moose {
     public class InputManager : MonoBehaviour
     {
         private PlayerInput playerInput;
-        private PlayerInput.GameplayActions gameplayActions;
+        public PlayerInput.GameplayActions gameplayActions;
 
         private PlayerMotor motor;
         private PlayerLook look;
