@@ -20,6 +20,10 @@ namespace Moose {
 
             // subscribe to the jump action
             gameplayActions.Jump.performed += ctx => motor.Jump();
+            // subscribe to the crouch action
+            gameplayActions.Crouch.performed += ctx => motor.Crouch();
+            // subscribe to the sprint action
+            gameplayActions.Sprint.performed += ctx => motor.Sprint();
         }
 
         private void OnEnable()
