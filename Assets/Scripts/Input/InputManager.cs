@@ -36,16 +36,13 @@ namespace Moose {
             gameplayActions.Disable();
         }
 
-        private void FixedUpdate()
-        {
-            // tell the playerMotor to move using the value from the movement action
-            motor.ProcessMove(gameplayActions.Movement.ReadValue<Vector2>());
-        }
-
-        private void LateUpdate()
+        private void Update()
         {
             // tell the playerLook to rotate using the value from the look action
             look.ProcessLook(gameplayActions.Look.ReadValue<Vector2>());
+
+            // tell the playerMotor to move using the value from the movement action
+            motor.ProcessMove(gameplayActions.Movement.ReadValue<Vector2>());
         }
     }
 }

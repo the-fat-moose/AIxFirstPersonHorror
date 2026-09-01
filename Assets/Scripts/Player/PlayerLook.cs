@@ -19,14 +19,14 @@ namespace Moose {
             float mouseY = input.y;
 
             // calculate camera rotation
-            xRotation -= (mouseY * Time.deltaTime) * ySensitivity;
-            xRotation = Mathf.Clamp(xRotation, -80, 80);
+            xRotation -= mouseY * ySensitivity * Time.deltaTime;
+            xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 
             // apply this to the camera transform
             cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
 
             // rotate the player to look left and right
-            transform.Rotate(Vector3.up * (mouseX * Time.deltaTime) * xSensitivity);
+            transform.Rotate(Vector3.up * mouseX * xSensitivity * Time.deltaTime);
         }
     }
 }
