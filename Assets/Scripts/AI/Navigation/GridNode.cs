@@ -1,18 +1,18 @@
 using UnityEngine;
 
 namespace Moose {
-    public class GridNode : MonoBehaviour
+    public class GridNode
     {
         public bool walkable;
         
-        [Header("World Position")]
+        // World Position
         public Vector3 worldPosition;
 
-        [Header("Grid Position")]
+        // Grid Position
         public int gridX;
         public int gridY;
 
-        [Header("A* Variables")]
+        // A* Variables
         public int gCost;
         public int hCost;
         public GridNode parent;
@@ -31,6 +31,11 @@ namespace Moose {
             this.worldPosition = worldPosition;
             this.gridX = gridX;
             this.gridY = gridY;
+
+            // A* starts every node at infinite cost
+            gCost = int.MaxValue;
+            hCost = 0;
+            parent = null;
         }
     }
 }

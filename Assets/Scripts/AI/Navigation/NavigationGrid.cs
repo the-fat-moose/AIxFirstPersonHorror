@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Moose {
@@ -38,15 +39,17 @@ namespace Moose {
 
             grid = new GridNode[gridSizeX, gridSizeY];
 
-            Vector3 worldBottomLeft = transform.position - Vector3.right * gridWorldSize.x / 2f - Vector3.forward * gridWorldSize.y / 2f;
+            Vector3 worldBottomLeft = transform.position 
+                - Vector3.right * gridWorldSize.x / 2f 
+                - Vector3.forward * gridWorldSize.y / 2f;
 
             for (int x = 0; x < gridSizeX; x++)
             {
                 for (int y = 0; y < gridSizeY; y++)
                 {
                     Vector3 nodePosition = worldBottomLeft 
-                    + Vector3.right * (x * nodeDiameter + nodeRadius) 
-                    + Vector3.forward * (y * nodeDiameter + nodeRadius);
+                        + Vector3.right * (x * nodeDiameter + nodeRadius) 
+                        + Vector3.forward * (y * nodeDiameter + nodeRadius);
 
                     bool walkable = IsWalkable(nodePosition);
 
@@ -75,6 +78,52 @@ namespace Moose {
             return !blocked;
         }
 
+        public GridNode GetNodeFromWorldPoint(Vector3 worldPosition)
+        {
+            Vector3 worldBottomLeft = transform.position
+                - Vector3.right * gridWorldSize.x / 2f
+                - Vector3.forward * gridWorldSize.y / 2f;
+
+            float percentX = (worldPosition.x - worldBottomLeft.x) / gridWorldSize.x;
+
+            float percentY = (worldPosition.z - worldBottomLeft.z) / gridWorldSize.y;
+
+            percentX = Mathf.Clamp01(percentX);
+            percentY = Mathf.Clamp01(percentY);
+
+            int x = Mathf.FloorToInt(percentX * gridSizeX);
+            int y = Mathf.FloorToInt(percentY * gridSizeY);
+
+            x = Mathf.Clamp(x, 0, gridSizeX - 1);
+            y = Mathf.Clamp(y, 0, gridSizeY - 1);
+
+            return grid[x, y];
+        }
+
+        public List<GridNode> GetNeighbors(GridNode node)
+        {
+            List<GridNode> neighbors = new List<GridNode>();
+
+            // Left
+            if (node.gridX - 1 >= 0)
+                neighbors.Add(grid[node.gridX - 1, node.gridY]);
+
+            // Right
+            if (node.gridX + 1 < gridSizeX)
+                neighbors.Add(grid[node.gridX + 1, node.gridY]);
+
+            // Down
+            if (node.gridY - 1 >= 0)
+                neighbors.Add(grid[node.gridX, node.gridY - 1]);
+            
+            // Up
+            if (node.gridY + 1 < gridSizeY)
+                neighbors.Add(grid[node.gridX, node.gridY + 1]);
+
+            return neighbors;
+        }
+
+        // DEBUG
         private void OnDrawGizmos()
         {
             Gizmos.DrawWireCube(transform.position, new Vector3(gridWorldSize.x, 0.1f, gridWorldSize.y));
@@ -84,7 +133,12 @@ namespace Moose {
             
             foreach (GridNode node in grid)
             {
-                Gizmos.color = node.walkable ? Color.white : Color.red;
+                Color white = Color.white;
+                white.a = 0.25f;
+                Color red = Color.red;
+                red.a = 0.25f;
+
+                Gizmos.color = node.walkable ? white : red;
 
                 Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter * 0.8f));
             }
