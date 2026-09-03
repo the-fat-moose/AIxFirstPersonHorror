@@ -16,20 +16,9 @@ namespace Moose {
 
         private List<GridNode> testPath;
 
-        private void Start()
+        private void Update()
         {
             testPath = FindPath(testStart.position, testTarget.position);
-
-            Debug.Log($"Path Count: {testPath.Count}");
-
-            foreach (GridNode node in testPath)
-            {
-                Debug.Log(
-                    $"Node: {node}, " +
-                    $"Position: {node.worldPosition}, " +
-                    $"Grid: ({node.gridX}, {node.gridY})"
-                );
-            }
         }
 
         private void OnDrawGizmos()
@@ -81,13 +70,19 @@ namespace Moose {
             if (!startNode.walkable || !targetNode.walkable)
                 return new List<GridNode>();
 
+            // The open set contains nodes that A* has discovered but has not finished evaluating
             List<GridNode> openSet = new List<GridNode>();
+
+            // The closed set contains nodes that A* has already evaluated
             HashSet<GridNode> closedSet = new HashSet<GridNode>();
 
             openSet.Add(startNode);
 
+            // continue searching while there are still nodes to search
             while (openSet.Count > 0)
-            {
+            {   
+                // Find the node with the lowest estimated total cost
+                // A* prioritizes nodes with the lowest F cost
                 GridNode currentNode = openSet[0];
 
                 // Find the node with the lowest F cost
@@ -106,9 +101,8 @@ namespace Moose {
 
                 // we have reached the destination
                 if (currentNode == targetNode)
-                {
-                    Debug.Log($"A* reached target! Start: {startNode.worldPosition}, " + $"Target: {targetNode.worldPosition}");
-
+                {   
+                    // once the target is reached, follow each node's parent backward to reconstruct the path A* discovered
                     return RetracePath(startNode, targetNode);
                 }
 
@@ -117,6 +111,7 @@ namespace Moose {
                     if (!neighbor.walkable || closedSet.Contains(neighbor))
                         continue;
                     
+                    // calculate the cost of reaching this neighboring node by traveling through the current node
                     int newMovementCost = currentNode.gCost + GetDistance(currentNode, neighbor);
 
                     if (newMovementCost < neighbor.gCost || !openSet.Contains(neighbor))
@@ -139,34 +134,35 @@ namespace Moose {
         {
             List<GridNode> path = new List<GridNode>();
 
+            // Start at the destination and work backwards through each node's parent until we reach the starting node
             GridNode currentNode = endNode;
 
             while (currentNode != startNode)
             {
-                if (currentNode == null)
-                {
-                    Debug.LogError("A* path broke! Current node has no parent.");
-                    return new List<GridNode>();
-                }
-
+                // Add the current node to the path
                 path.Add(currentNode);
+
+                // Each node stores the previous node that A* determined was the best way to reach it
                 currentNode = currentNode.parent;
             }
 
+            // Add the starting node since the loop stops before adding it
             path.Add(startNode);
 
+            // The path was built backwards, so reverse it to get the correct order
             path.Reverse();
-
-            Debug.Log($"Path Length: {path.Count}");
 
             return path;
         }
 
         private int GetDistance(GridNode nodeA, GridNode nodeB)
         {
+            // Find the difference between the two nodes' X and Y positions on the navigation grid
             int distanceX = Mathf.Abs(nodeA.gridX - nodeB.gridX);
             int distanceY = Mathf.Abs(nodeA.gridY - nodeB.gridY);
 
+            // The warden can currently only move horizontally or vertically, 
+            // so the distance is the sum of the horizontal and vertical distances
             return distanceX + distanceY;
         }
     }

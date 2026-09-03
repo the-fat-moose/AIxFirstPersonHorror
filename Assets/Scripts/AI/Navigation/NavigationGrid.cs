@@ -25,6 +25,7 @@ namespace Moose {
         private int gridSizeX;
         private int gridSizeY;
 
+        // creates the navigation grid when the scene starts
         private void Awake()
         {
             CreateGrid();
@@ -32,6 +33,7 @@ namespace Moose {
 
         private void CreateGrid()
         {
+            // converts the physical size of the grid into the number of individual nodes needed based on the node diameter
             nodeDiameter = nodeRadius * 2f;
 
             gridSizeX = Mathf.RoundToInt(gridWorldSize.x / nodeDiameter);
@@ -58,6 +60,11 @@ namespace Moose {
             }            
         }
 
+        // Determine whether the Warden can actually stand in this position
+        //
+        // Check that there is a floor underneath the node
+        // Use a capsule matching the warden's approximate size-
+        // to make sure the node isn't inside a wall or obstacle
         private bool IsWalkable(Vector3 position)
         {
             // check if there is a floor underneath this position
@@ -78,28 +85,37 @@ namespace Moose {
             return !blocked;
         }
 
+        // Gets the closest node in the 2D array from a world-space position
         public GridNode GetNodeFromWorldPoint(Vector3 worldPosition)
         {
+            // Find the bottom-left corner of the navigation grid
             Vector3 worldBottomLeft = transform.position
                 - Vector3.right * gridWorldSize.x / 2f
                 - Vector3.forward * gridWorldSize.y / 2f;
 
+            // Convert the world X position into a percentage of the grid's total width
             float percentX = (worldPosition.x - worldBottomLeft.x) / gridWorldSize.x;
 
+            // Convert the world Z position into a percentage of the grid's total height
             float percentY = (worldPosition.z - worldBottomLeft.z) / gridWorldSize.y;
 
+            // Keep the percentages between 0 and 1 so positions outside the grid cannot produce invalid indices
             percentX = Mathf.Clamp01(percentX);
             percentY = Mathf.Clamp01(percentY);
 
+            // Convert the percentages into actual grid coordinates
+            // FloorToInt determines which grid cell contains the given world position
             int x = Mathf.FloorToInt(percentX * gridSizeX);
             int y = Mathf.FloorToInt(percentY * gridSizeY);
 
+            // Make sure the calculated coordinates stay within the valid range of the grid array
             x = Mathf.Clamp(x, 0, gridSizeX - 1);
             y = Mathf.Clamp(y, 0, gridSizeY - 1);
 
             return grid[x, y];
         }
 
+        // returns up to 4 surrounding neighbor nodes of a current node in the grid
         public List<GridNode> GetNeighbors(GridNode node)
         {
             List<GridNode> neighbors = new List<GridNode>();

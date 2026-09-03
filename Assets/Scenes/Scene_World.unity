@@ -4053,6 +4053,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 690117807}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &700005278 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6702605357038305097, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &719222921
 GameObject:
   m_ObjectHideFlags: 0
@@ -12094,7 +12099,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.AStarPathfinder
   grid: {fileID: 886362467}
   testStart: {fileID: 1482881381}
-  testTarget: {fileID: 2143419420}
+  testTarget: {fileID: 700005278}
 --- !u!1 &2047789338
 GameObject:
   m_ObjectHideFlags: 0
