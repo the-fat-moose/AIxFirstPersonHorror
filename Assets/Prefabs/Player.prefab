@@ -194,6 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 441e7d867b2a50a498f6f2ce18dcb23a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerUI
+  interactablePromptText: {fileID: 0}
 --- !u!1 &5998305017332977133
 GameObject:
   m_ObjectHideFlags: 0
