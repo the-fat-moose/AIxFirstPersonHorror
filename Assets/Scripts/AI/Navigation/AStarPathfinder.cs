@@ -157,13 +157,29 @@ namespace Moose {
 
         private int GetDistance(GridNode nodeA, GridNode nodeB)
         {
-            // Find the difference between the two nodes' X and Y positions on the navigation grid
-            int distanceX = Mathf.Abs(nodeA.gridX - nodeB.gridX);
-            int distanceY = Mathf.Abs(nodeA.gridY - nodeB.gridY);
+            // Calculate the horizontal and vertical distance
+            // between the two nodes.
+            int distanceX =
+                Mathf.Abs(nodeA.gridX - nodeB.gridX);
 
-            // The warden can currently only move horizontally or vertically, 
-            // so the distance is the sum of the horizontal and vertical distances
-            return distanceX + distanceY;
+            int distanceY =
+                Mathf.Abs(nodeA.gridY - nodeB.gridY);
+
+            // Diagonal movement is slightly more expensive than
+            // straight movement because the diagonal distance is
+            // approximately 1.414 times the straight-line distance.
+            //
+            // 10 = straight movement
+            // 14 = diagonal movement
+            //
+            // This encourages A* to use diagonals when appropriate
+            // while still calculating the shortest path.
+            if (distanceX > distanceY)
+            {
+                return 14 * distanceY + 10 * (distanceX - distanceY);
+            }
+
+            return 14 * distanceX + 10 * (distanceY - distanceX);
         }
     }
 }

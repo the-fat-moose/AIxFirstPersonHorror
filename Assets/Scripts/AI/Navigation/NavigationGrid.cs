@@ -120,21 +120,95 @@ namespace Moose {
         {
             List<GridNode> neighbors = new List<GridNode>();
 
-            // Left
+            // Check the four cardinal directions.
+            GridNode left = null;
+            GridNode right = null;
+            GridNode down = null;
+            GridNode up = null;
+
             if (node.gridX - 1 >= 0)
-                neighbors.Add(grid[node.gridX - 1, node.gridY]);
+            {
+                left = grid[node.gridX - 1, node.gridY];
 
-            // Right
+                if (left.walkable)
+                    neighbors.Add(left);
+            }
+
             if (node.gridX + 1 < gridSizeX)
-                neighbors.Add(grid[node.gridX + 1, node.gridY]);
+            {
+                right = grid[node.gridX + 1, node.gridY];
 
-            // Down
+                if (right.walkable)
+                    neighbors.Add(right);
+            }
+
             if (node.gridY - 1 >= 0)
-                neighbors.Add(grid[node.gridX, node.gridY - 1]);
-            
-            // Up
+            {
+                down = grid[node.gridX, node.gridY - 1];
+
+                if (down.walkable)
+                    neighbors.Add(down);
+            }
+
             if (node.gridY + 1 < gridSizeY)
-                neighbors.Add(grid[node.gridX, node.gridY + 1]);
+            {
+                up = grid[node.gridX, node.gridY + 1];
+
+                if (up.walkable)
+                    neighbors.Add(up);
+            }
+
+            // Diagonal movement is only allowed when both adjacent
+            // cardinal nodes are walkable. This prevents the Warden
+            // from cutting through the corner of an obstacle.
+
+            // Up + Right
+            if (up != null && right != null &&
+                up.walkable && right.walkable &&
+                node.gridX + 1 < gridSizeX &&
+                node.gridY + 1 < gridSizeY)
+            {
+                GridNode upRight = grid[node.gridX + 1, node.gridY + 1];
+
+                if (upRight.walkable)
+                    neighbors.Add(upRight);
+            }
+
+            // Up + Left
+            if (up != null && left != null &&
+                up.walkable && left.walkable &&
+                node.gridX - 1 >= 0 &&
+                node.gridY + 1 < gridSizeY)
+            {
+                GridNode upLeft = grid[node.gridX - 1, node.gridY + 1];
+
+                if (upLeft.walkable)
+                    neighbors.Add(upLeft);
+            }
+
+            // Down + Right
+            if (down != null && right != null &&
+                down.walkable && right.walkable &&
+                node.gridX + 1 < gridSizeX &&
+                node.gridY - 1 >= 0)
+            {
+                GridNode downRight = grid[node.gridX + 1, node.gridY - 1];
+
+                if (downRight.walkable)
+                    neighbors.Add(downRight);
+            }
+
+            // Down + Left
+            if (down != null && left != null &&
+                down.walkable && left.walkable &&
+                node.gridX - 1 >= 0 &&
+                node.gridY - 1 >= 0)
+            {
+                GridNode downLeft = grid[node.gridX - 1, node.gridY - 1];
+
+                if (downLeft.walkable)
+                    neighbors.Add(downLeft);
+            }
 
             return neighbors;
         }
