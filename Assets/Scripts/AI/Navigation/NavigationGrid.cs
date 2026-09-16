@@ -85,6 +85,42 @@ namespace Moose {
             return !blocked;
         }
 
+        // Checks whether the Warden can physically move from one node to another
+        // without its body colliding with an obstacle.
+        public bool CanMoveBetweenNodes(GridNode from, GridNode to)
+        {
+            Vector3 direction = to.worldPosition - from.worldPosition;
+
+            float distance = direction.magnitude;
+
+            // If both nodes are in the same position, there is no movement to check.
+            if (distance <= 0f)
+                return true;
+
+            direction.Normalize();
+
+            // Create a capsule representing the Warden at the starting position.
+            Vector3 capsuleBottom =
+                from.worldPosition + Vector3.up * wardenRadius;
+
+            Vector3 capsuleTop =
+                from.worldPosition + Vector3.up * (wardenHeight - wardenRadius);
+
+            // Sweep the Warden's capsule toward the destination.
+            // This checks for obstacles anywhere along the path,
+            // rather than only checking the starting and ending nodes.
+            bool blocked = Physics.CapsuleCast(
+                capsuleBottom,
+                capsuleTop,
+                wardenRadius,
+                direction,
+                distance,
+                obstacleLayer
+            );
+
+            return !blocked;
+        }
+
         // Gets the closest node in the 2D array from a world-space position
         public GridNode GetNodeFromWorldPoint(Vector3 worldPosition)
         {
@@ -130,7 +166,7 @@ namespace Moose {
             {
                 left = grid[node.gridX - 1, node.gridY];
 
-                if (left.walkable)
+                if (left.walkable && CanMoveBetweenNodes(node, left))
                     neighbors.Add(left);
             }
 
@@ -138,7 +174,7 @@ namespace Moose {
             {
                 right = grid[node.gridX + 1, node.gridY];
 
-                if (right.walkable)
+                if (right.walkable && CanMoveBetweenNodes(node, right))
                     neighbors.Add(right);
             }
 
@@ -146,7 +182,7 @@ namespace Moose {
             {
                 down = grid[node.gridX, node.gridY - 1];
 
-                if (down.walkable)
+                if (down.walkable && CanMoveBetweenNodes(node, down))
                     neighbors.Add(down);
             }
 
@@ -154,7 +190,7 @@ namespace Moose {
             {
                 up = grid[node.gridX, node.gridY + 1];
 
-                if (up.walkable)
+                if (up.walkable && CanMoveBetweenNodes(node, up))
                     neighbors.Add(up);
             }
 
@@ -170,7 +206,7 @@ namespace Moose {
             {
                 GridNode upRight = grid[node.gridX + 1, node.gridY + 1];
 
-                if (upRight.walkable)
+                if (upRight.walkable && CanMoveBetweenNodes(node, upRight))
                     neighbors.Add(upRight);
             }
 
@@ -182,7 +218,7 @@ namespace Moose {
             {
                 GridNode upLeft = grid[node.gridX - 1, node.gridY + 1];
 
-                if (upLeft.walkable)
+                if (upLeft.walkable && CanMoveBetweenNodes(node, upLeft))
                     neighbors.Add(upLeft);
             }
 
@@ -194,7 +230,7 @@ namespace Moose {
             {
                 GridNode downRight = grid[node.gridX + 1, node.gridY - 1];
 
-                if (downRight.walkable)
+                if (downRight.walkable && CanMoveBetweenNodes(node, downRight))
                     neighbors.Add(downRight);
             }
 
@@ -206,7 +242,7 @@ namespace Moose {
             {
                 GridNode downLeft = grid[node.gridX - 1, node.gridY - 1];
 
-                if (downLeft.walkable)
+                if (downLeft.walkable && CanMoveBetweenNodes(node, downLeft))
                     neighbors.Add(downLeft);
             }
 

@@ -19,6 +19,8 @@ namespace Moose {
         private void Start()
         {
             testPath = FindPath(testStart.position, testTarget.position);
+
+            testPath = SmoothPath(testPath);
         }
 
         private void OnDrawGizmos()
@@ -103,7 +105,8 @@ namespace Moose {
                 if (currentNode == targetNode)
                 {   
                     // once the target is reached, follow each node's parent backward to reconstruct the path A* discovered
-                    return RetracePath(startNode, targetNode);
+                    List<GridNode> rawPath = RetracePath(startNode, targetNode);
+                    return SmoothPath(rawPath);
                 }
 
                 foreach (GridNode neighbor in grid.GetNeighbors(currentNode))
@@ -128,6 +131,52 @@ namespace Moose {
 
             // no path exists
             return new List<GridNode>();
+        }
+
+        private List<GridNode> SmoothPath(List<GridNode> rawPath)
+        {
+            // If the path is too short to simplify, return it as-is.
+            if (rawPath.Count <= 2)
+                return rawPath;
+
+            List<GridNode> smoothedPath = new List<GridNode>();
+
+            // Always keep the starting node.
+            int currentIndex = 0;
+            smoothedPath.Add(rawPath[currentIndex]);
+
+            // Continue until we reach the final node.
+            while (currentIndex < rawPath.Count - 1)
+            {
+                // Start by assuming the next node is the next waypoint.
+                int furthestIndex = currentIndex + 1;
+
+                // Look ahead through the remaining path.
+                for (int i = currentIndex + 2; i < rawPath.Count; i++)
+                {
+                    GridNode currentNode = rawPath[currentIndex];
+                    GridNode candidateNode = rawPath[i];
+
+                    // Check whether the Warden can safely travel directly
+                    // from the current waypoint to this farther node.
+                    if (grid.CanMoveBetweenNodes(currentNode, candidateNode))
+                    {
+                        // If it can, we can skip the nodes in between.
+                        furthestIndex = i;
+                    }
+                    else
+                    {
+                        // Once we hit an obstacle, don't look any farther
+                        // from this starting point.
+                        break;
+                    }
+                }
+
+                currentIndex = furthestIndex;
+                smoothedPath.Add(rawPath[currentIndex]);
+            }
+
+            return smoothedPath;
         }
 
         private List<GridNode> RetracePath(GridNode startNode, GridNode endNode)
