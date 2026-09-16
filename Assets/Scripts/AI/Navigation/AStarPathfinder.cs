@@ -16,7 +16,7 @@ namespace Moose {
 
         private List<GridNode> testPath;
 
-        private void Update()
+        private void Start()
         {
             testPath = FindPath(testStart.position, testTarget.position);
         }
