@@ -11,6 +11,7 @@ namespace Moose
         [SerializeField] private float waitTime = 2f;
 
         private WardenMovement movement;
+        private WardenStateController stateController;
 
         private int currentPatrolPoint;
         private float waitTimer;
@@ -19,6 +20,7 @@ namespace Moose
         private void Start()
         {
             movement = GetComponent<WardenMovement>();
+            stateController = GetComponent<WardenStateController>();
 
             currentPatrolPoint = 0;
             waitTimer = 0f;
@@ -29,6 +31,9 @@ namespace Moose
 
         private void Update()
         {
+            if (stateController.CurrentState != WardenState.Patrol)
+                return;
+
             if (patrolPoints == null || patrolPoints.Length == 0)
                 return;
 

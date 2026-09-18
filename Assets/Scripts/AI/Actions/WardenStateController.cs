@@ -37,6 +37,10 @@ namespace Moose
             if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 ChangeState(WardenState.Investigate);
+
+                WardenInvestigate investigate = GetComponent<WardenInvestigate>();
+
+                investigate.InvestigatePosition(transform.position + transform.forward * 10f);
             }
 
             if (Input.GetKeyDown(KeyCode.Alpha3))
