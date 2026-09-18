@@ -7,6 +7,8 @@ namespace Moose
         [Header("Player")]
         [SerializeField] private Transform player;
 
+        private PlayerHiding playerHiding;
+
         [Header("Vision")]
         [SerializeField] private float viewDistance = 15f;
         [SerializeField] private float viewAngle = 90f;
@@ -24,6 +26,17 @@ namespace Moose
         private void CheckPlayerVisibility()
         {
             if (player == null)
+            {
+                playerVisible = false;
+                return;
+            }
+
+            if (playerHiding == null)
+            {
+                playerHiding = player.GetComponent<PlayerHiding>();
+            }
+
+            if (playerHiding != null && playerHiding.IsHiding)
             {
                 playerVisible = false;
                 return;
