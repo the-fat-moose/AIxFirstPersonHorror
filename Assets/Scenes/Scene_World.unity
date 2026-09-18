@@ -5134,6 +5134,7 @@ GameObject:
   - component: {fileID: 937185182}
   - component: {fileID: 937185181}
   - component: {fileID: 937185185}
+  - component: {fileID: 937185186}
   m_Layer: 0
   m_Name: TestDummy
   m_TagString: Untagged
@@ -5254,6 +5255,24 @@ MonoBehaviour:
   moveSpeed: 2
   rotationSpeed: 5
   waypointDistance: 0.1
+--- !u!114 &937185186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937185180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e35815c1e1d47b2409fc037d719ab4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenPerception
+  player: {fileID: 700005278}
+  viewDistance: 15
+  viewAngle: 90
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &1008080417
 GameObject:
   m_ObjectHideFlags: 0
