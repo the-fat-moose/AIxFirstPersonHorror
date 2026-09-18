@@ -13,6 +13,11 @@ namespace Moose
         [SerializeField] private float viewDistance = 15f;
         [SerializeField] private float viewAngle = 90f;
 
+        [Header("Hearing")]
+        [SerializeField] private float hearingRange = 15f;
+
+        private NoiseEvent lastHeardNoise;
+
         [Header("Layers")]
         [SerializeField] private LayerMask obstacleLayer;
 
@@ -21,6 +26,7 @@ namespace Moose
         private void Update()
         {
             CheckPlayerVisibility();
+            CheckForNoise();
         }
 
         private void CheckPlayerVisibility()
@@ -84,6 +90,28 @@ namespace Moose
                     playerVisible = true;
                     return;
                 }
+            }
+        }
+
+        private void CheckForNoise()
+        {
+            if (NoiseManager.Instance == null)
+                return;
+
+            NoiseEvent noise = NoiseManager.Instance.GetLatestNoise();
+
+            if (noise == null)
+                return;
+
+            float distance = Vector3.Distance(transform.position, noise.position);
+
+            float effectiveRange = hearingRange * noise.loudness;
+
+            if (distance <= effectiveRange)
+            {
+                lastHeardNoise = noise;
+
+                Debug.Log("Warden heard noise at " + noise.position);
             }
         }
 
