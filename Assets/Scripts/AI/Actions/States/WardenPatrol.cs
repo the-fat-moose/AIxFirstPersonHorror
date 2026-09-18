@@ -1,0 +1,70 @@
+using UnityEngine;
+
+namespace Moose
+{
+    public class WardenPatrol : MonoBehaviour
+    {
+        [Header("Patrol Points")]
+        [SerializeField] private Transform[] patrolPoints;
+
+        [Header("Patrol Settings")]
+        [SerializeField] private float waitTime = 2f;
+
+        private WardenMovement movement;
+
+        private int currentPatrolPoint;
+        private float waitTimer;
+        private bool waiting;
+
+        private void Start()
+        {
+            movement = GetComponent<WardenMovement>();
+
+            currentPatrolPoint = 0;
+            waitTimer = 0f;
+            waiting = false;
+
+            MoveToNextPatrolPoint();
+        }
+
+        private void Update()
+        {
+            if (patrolPoints == null || patrolPoints.Length == 0)
+                return;
+
+            if (waiting)
+            {
+                HandleWaiting();
+                return;
+            }
+
+            if (movement.HasReachedDestination())
+            {
+                waiting = true;
+                waitTimer = 0f;
+            }
+        }
+
+        private void MoveToNextPatrolPoint()
+        {
+            movement.MoveTo(patrolPoints[currentPatrolPoint].position);
+        }
+
+        private void HandleWaiting()
+        {
+            waitTimer += Time.deltaTime;
+
+            if (waitTimer >= waitTime)
+            {
+                waiting = false;
+
+                currentPatrolPoint++;
+
+                if (currentPatrolPoint >= patrolPoints.Length)
+                    currentPatrolPoint = 0;
+
+                MoveToNextPatrolPoint();
+            }
+        }
+    }
+}
