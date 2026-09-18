@@ -17,11 +17,21 @@ namespace Moose
         [SerializeField] private float hearingRange = 15f;
 
         private NoiseEvent lastHeardNoise;
+        private NoiseEvent lastProcessedNoise;
 
         [Header("Layers")]
         [SerializeField] private LayerMask obstacleLayer;
 
         private bool playerVisible;
+
+        private WardenStateController stateController;
+        private WardenInvestigate investigate;
+
+        private void Start()
+        {
+            stateController = GetComponent<WardenStateController>();
+            investigate = GetComponent<WardenInvestigate>();
+        }
 
         private void Update()
         {
@@ -103,16 +113,29 @@ namespace Moose
             if (noise == null)
                 return;
 
+            // Ignore a noise that has already been processed.
+            if (noise == lastProcessedNoise)
+                return;
+
             float distance = Vector3.Distance(transform.position, noise.position);
 
             float effectiveRange = hearingRange * noise.loudness;
 
-            if (distance <= effectiveRange)
-            {
-                lastHeardNoise = noise;
+            if (distance > effectiveRange)
+                return;
 
-                Debug.Log("Warden heard noise at " + noise.position);
-            }
+            // Ignore noise if the Warden is already investigating it.
+            if (stateController.CurrentState != WardenState.Patrol)
+                return;
+
+            lastHeardNoise = noise;
+            lastProcessedNoise = noise;
+
+            Debug.Log("Warden heard noise at " + noise.position);
+
+            stateController.ChangeState(WardenState.Investigate);
+
+            investigate.InvestigatePosition(noise.position);
         }
 
         public bool CanSeePlayer()
