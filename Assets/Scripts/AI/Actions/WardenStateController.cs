@@ -22,9 +22,29 @@ namespace Moose
             if (currentState == newState)
                 return;
 
+            WardenMovement movement = GetComponent<WardenMovement>();
+
+            if (movement != null)
+            {
+                movement.StopMovement();
+            }
+
             currentState = newState;
 
-            Debug.Log("Warden State → " + currentState);
+            Debug.Log("Warden State -> " + currentState);
+        }
+
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha3))
+            {
+                ChangeState(WardenState.Chase);
+
+                WardenChase chase =
+                    GetComponent<WardenChase>();
+
+                chase.StartChase();
+            }
         }
     }
 }

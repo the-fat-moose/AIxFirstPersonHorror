@@ -5200,6 +5200,7 @@ GameObject:
   - component: {fileID: 937185188}
   - component: {fileID: 937185187}
   - component: {fileID: 937185189}
+  - component: {fileID: 937185190}
   m_Layer: 0
   m_Name: TestWarden
   m_TagString: Untagged
@@ -5382,6 +5383,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenInvestigate
   investigateWaitTime: 3
+--- !u!114 &937185190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937185180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 913b5cbdb96241843be93f2d0d2b650f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenChase
+  player: {fileID: 700005278}
+  pathUpdateInterval: 0.25
 --- !u!1 &1008080417
 GameObject:
   m_ObjectHideFlags: 0
