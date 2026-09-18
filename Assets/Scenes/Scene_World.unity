@@ -5198,6 +5198,7 @@ GameObject:
   - component: {fileID: 937185185}
   - component: {fileID: 937185186}
   - component: {fileID: 937185187}
+  - component: {fileID: 937185188}
   m_Layer: 0
   m_Name: TestWarden
   m_TagString: Untagged
@@ -5354,6 +5355,19 @@ MonoBehaviour:
   - {fileID: 1920971552}
   - {fileID: 68244813}
   waitTime: 2
+--- !u!114 &937185188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937185180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe3a77cb592c428946f4a098d5e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenStateController
+  currentState: 0
 --- !u!1 &1008080417
 GameObject:
   m_ObjectHideFlags: 0
