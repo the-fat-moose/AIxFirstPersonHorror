@@ -23,10 +23,8 @@ namespace Moose
             stateController = GetComponent<WardenStateController>();
 
             currentPatrolPoint = 0;
-            waitTimer = 0f;
-            waiting = false;
-
-            MoveToNextPatrolPoint();
+            
+            StartPatrol();
         }
 
         private void Update()
@@ -48,6 +46,14 @@ namespace Moose
                 waiting = true;
                 waitTimer = 0f;
             }
+        }
+
+        public void StartPatrol()
+        {
+            waiting = false;
+            waitTimer = 0f;
+
+            MoveToNextPatrolPoint();
         }
 
         private void MoveToNextPatrolPoint()

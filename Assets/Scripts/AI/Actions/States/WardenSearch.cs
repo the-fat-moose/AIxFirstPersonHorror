@@ -55,6 +55,10 @@ namespace Moose
             if (searchTimer >= searchTime)
             {
                 stateController.ChangeState(WardenState.Patrol);
+
+                WardenPatrol patrol = GetComponent<WardenPatrol>();
+
+                patrol.StartPatrol();
             }
         }
     }
