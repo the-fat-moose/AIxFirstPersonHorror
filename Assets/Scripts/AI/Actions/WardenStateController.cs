@@ -17,6 +17,15 @@ namespace Moose
 
         public WardenState CurrentState => currentState;
 
+        private WardenChase chase;
+        private WardenSearch search;
+
+        private void Start()
+        {
+            chase = GetComponent<WardenChase>();
+            search = GetComponent<WardenSearch>();
+        }
+
         public void ChangeState(WardenState newState)
         {
             if (currentState == newState)
@@ -40,10 +49,16 @@ namespace Moose
             {
                 ChangeState(WardenState.Chase);
 
-                WardenChase chase =
-                    GetComponent<WardenChase>();
-
                 chase.StartChase();
+            }
+
+            if (currentState == WardenState.Chase)
+            {
+                if (chase.HasReachedLastSeenPosition())
+                {
+                    ChangeState(WardenState.Search);
+                    search.StartSearch();
+                }
             }
         }
     }

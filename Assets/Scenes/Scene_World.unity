@@ -5201,6 +5201,7 @@ GameObject:
   - component: {fileID: 937185187}
   - component: {fileID: 937185189}
   - component: {fileID: 937185190}
+  - component: {fileID: 937185191}
   m_Layer: 0
   m_Name: TestWarden
   m_TagString: Untagged
@@ -5320,6 +5321,7 @@ MonoBehaviour:
   moveSpeed: 4
   rotationSpeed: 5
   waypointDistance: 0.1
+  directChaseDistance: 3
 --- !u!114 &937185186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5398,6 +5400,21 @@ MonoBehaviour:
   player: {fileID: 700005278}
   pathUpdateInterval: 0.2
   minimumTargetMovement: 0.5
+  directChaseDistance: 5
+--- !u!114 &937185191
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937185180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4992f2e506bf8f4b9e9666c0a69215a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenSearch
+  searchTime: 5
+  rotationSpeed: 90
 --- !u!1 &1008080417
 GameObject:
   m_ObjectHideFlags: 0
