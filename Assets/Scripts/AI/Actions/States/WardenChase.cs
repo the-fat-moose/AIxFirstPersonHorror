@@ -103,5 +103,10 @@ namespace Moose
         {
             return lastSeenPosition;
         }
+
+        public bool HasReachedLastSeenPosition()
+        {
+            return hasLastSeenPosition && movement.HasReachedDestination();
+        }
     }
 }
