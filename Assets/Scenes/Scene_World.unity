@@ -5333,8 +5333,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenPerception
   player: {fileID: 700005278}
-  viewDistance: 15
-  viewAngle: 90
+  viewDistance: 20
+  viewAngle: 140
   hearingRange: 15
   obstacleLayer:
     serializedVersion: 2
@@ -5396,7 +5396,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenChase
   player: {fileID: 700005278}
-  pathUpdateInterval: 0.25
+  pathUpdateInterval: 0.2
+  minimumTargetMovement: 0.5
 --- !u!1 &1008080417
 GameObject:
   m_ObjectHideFlags: 0

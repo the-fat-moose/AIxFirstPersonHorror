@@ -13,17 +13,23 @@ namespace Moose
         [SerializeField] private float rotationSpeed = 5f;
         [SerializeField] private float waypointDistance = 0.1f;
 
+        [Header("Close Chase")]
+        [SerializeField] private float directChaseDistance = 3f;
+
+        private bool directChase;
+        private Vector3 directTarget;
+
         private List<GridNode> path;
         private int currentWaypoint;
 
-        private Vector3 directTarget;
-        private bool hasDirectTarget;
+        private Vector3 pendingTarget;
+        private bool hasPendingTarget;
 
         private void Update()
         {
-            if (hasDirectTarget)
+            if (directChase)
             {
-                MoveDirectlyToTarget();
+                MoveDirectly();
                 return;
             }
 
@@ -35,12 +41,21 @@ namespace Moose
 
         public void MoveTo(Vector3 targetPosition, bool resetPath = true)
         {
-            path = pathfinder.FindPath(transform.position, targetPosition);
-
             if (resetPath)
-                currentWaypoint = 0;
+            {
+                path = pathfinder.FindPath(transform.position, targetPosition);
 
-            hasDirectTarget = false;
+                currentWaypoint = 0;
+                hasPendingTarget = false;
+
+                return;
+            }
+
+            // When updating an existing path,
+            // remember the new target instead of replacing
+            // the path immediately.
+            pendingTarget = targetPosition;
+            hasPendingTarget = true;
         }
 
         public bool HasReachedDestination()
@@ -51,7 +66,10 @@ namespace Moose
         private void MoveAlongPath()
         {
             if (currentWaypoint >= path.Count)
+            {
+                UpdatePendingPath();
                 return;
+            }
 
             Vector3 targetPosition = path[currentWaypoint].worldPosition;
 
@@ -62,6 +80,9 @@ namespace Moose
             if (direction.magnitude <= waypointDistance)
             {
                 currentWaypoint++;
+
+                UpdatePendingPath();
+
                 return;
             }
 
@@ -75,7 +96,13 @@ namespace Moose
             }
         }
 
-        private void MoveDirectlyToTarget()
+        public void MoveDirectlyTo(Vector3 targetPosition)
+        {
+            directChase = true;
+            directTarget = targetPosition;
+        }
+
+        private void MoveDirectly()
         {
             Vector3 targetPosition = directTarget;
             targetPosition.y = transform.position.y;
@@ -83,10 +110,7 @@ namespace Moose
             Vector3 direction = targetPosition - transform.position;
 
             if (direction.magnitude <= waypointDistance)
-            {
-                hasDirectTarget = false;
                 return;
-            }
 
             transform.position += direction.normalized * moveSpeed * Time.deltaTime;
 
@@ -98,11 +122,29 @@ namespace Moose
             }
         }
 
+        private void UpdatePendingPath()
+        {
+            if (!hasPendingTarget)
+                return;
+
+            path = pathfinder.FindPath(transform.position, pendingTarget);
+
+            currentWaypoint = 0;
+
+            hasPendingTarget = false;
+        }
+
         public void StopMovement()
         {
             path = null;
             currentWaypoint = 0;
-            hasDirectTarget = false;
+            hasPendingTarget = false;
+            directChase = false;
+        }
+
+        public void StopDirectChase()
+        {
+            directChase = false;
         }
     }
 }

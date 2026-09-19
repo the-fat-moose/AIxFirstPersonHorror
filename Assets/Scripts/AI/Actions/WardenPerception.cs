@@ -23,6 +23,7 @@ namespace Moose
         [SerializeField] private LayerMask obstacleLayer;
 
         private bool playerVisible;
+        public bool PlayerVisible => playerVisible;
 
         private WardenStateController stateController;
         private WardenInvestigate investigate;
