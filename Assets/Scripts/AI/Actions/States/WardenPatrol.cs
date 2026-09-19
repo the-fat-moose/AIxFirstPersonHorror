@@ -23,8 +23,10 @@ namespace Moose
             stateController = GetComponent<WardenStateController>();
 
             currentPatrolPoint = 0;
-            
-            StartPatrol();
+            waitTimer = 0f;
+            waiting = false;
+
+            MoveToNextPatrolPoint();
         }
 
         private void Update()
@@ -52,6 +54,26 @@ namespace Moose
         {
             waiting = false;
             waitTimer = 0f;
+
+            if (patrolPoints == null || patrolPoints.Length == 0)
+                return;
+
+            float closestDistance = Mathf.Infinity;
+            int closestPoint = 0;
+
+            for (int i = 0; i < patrolPoints.Length; i++)
+            {
+                float distance =
+                    Vector3.Distance(transform.position, patrolPoints[i].position);
+
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestPoint = i;
+                }
+            }
+
+            currentPatrolPoint = closestPoint;
 
             MoveToNextPatrolPoint();
         }
