@@ -99,6 +99,16 @@ namespace Moose
                 if (!blocked)
                 {
                     playerVisible = true;
+
+                    if (stateController.CurrentState == WardenState.Patrol || stateController.CurrentState == WardenState.Investigate)
+                    {
+                        stateController.ChangeState(WardenState.Chase);
+
+                        WardenChase chase = GetComponent<WardenChase>();
+
+                        chase.StartChase();
+                    }
+
                     return;
                 }
             }

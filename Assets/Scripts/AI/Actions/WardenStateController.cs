@@ -45,13 +45,6 @@ namespace Moose
 
         void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha3))
-            {
-                ChangeState(WardenState.Chase);
-
-                chase.StartChase();
-            }
-
             if (currentState == WardenState.Chase)
             {
                 if (chase.HasReachedLastSeenPosition())
