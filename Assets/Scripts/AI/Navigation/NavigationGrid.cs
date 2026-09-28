@@ -254,7 +254,7 @@ namespace Moose {
         }
 
         // DEBUG
-        private void OnDrawGizmos()
+        /*private void OnDrawGizmos()
         {
             Gizmos.DrawWireCube(transform.position, new Vector3(gridWorldSize.x, 0.1f, gridWorldSize.y));
 
@@ -272,6 +272,6 @@ namespace Moose {
 
                 Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter * 0.8f));
             }
-        }
+        }*/
     }
 }

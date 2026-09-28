@@ -7,6 +7,9 @@ namespace Moose
         [Header("Floor Grids")]
         [SerializeField] private NavigationGrid[] navigationGrids;
 
+        [Header("Floor Connections")]
+        [SerializeField] private NavigationConnection[] navigationConnections;
+
         public NavigationGrid GetGridFromPosition(Vector3 worldPosition)
         {
             if (navigationGrids == null || navigationGrids.Length == 0)
@@ -33,29 +36,29 @@ namespace Moose
             return closestGrid;
         }
 
-        private void Update()
+        public NavigationConnection GetConnectionBetween(NavigationGrid fromGrid, NavigationGrid toGrid)
         {
-            if (Input.GetKeyDown(KeyCode.G))
+            if (navigationConnections == null)
+                return null;
+
+            foreach (NavigationConnection connection in navigationConnections)
             {
-                WardenMovement warden =
-                    FindAnyObjectByType<WardenMovement>();
-
-                if (warden == null)
-                    return;
-
-                NavigationGrid grid =
-                    GetGridFromPosition(
-                        warden.transform.position
-                    );
-
-                if (grid != null)
+                if (connection == null || !connection.ConnectionEnabled)
                 {
-                    Debug.Log(
-                        "Warden is on: " +
-                        grid.FloorName
-                    );
+                    continue;
+                }
+
+                bool connectsFrom = connection.ConnectsGrid(fromGrid);
+
+                bool connectsTo = connection.ConnectsGrid(toGrid);
+
+                if (connectsFrom && connectsTo)
+                {
+                    return connection;
                 }
             }
+
+            return null;
         }
     }
 }
