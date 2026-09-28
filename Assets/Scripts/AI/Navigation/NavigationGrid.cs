@@ -16,8 +16,12 @@ namespace Moose {
         [SerializeField] private LayerMask walkableLayer;
         [SerializeField] private LayerMask obstacleLayer;
 
-        [Header("Floor Detection")]
-        [SerializeField] private float raycastHeight = 10f;
+        [Header("Floor")]
+        [SerializeField] private string floorName = "Floor 1";
+        [SerializeField] private float floorDetectionDistance = 2f;
+
+        public string FloorName => floorName;
+        public float FloorHeight => transform.position.y;
 
         private GridNode[,] grid;
 
@@ -68,9 +72,9 @@ namespace Moose {
         private bool IsWalkable(Vector3 position)
         {
             // check if there is a floor underneath this position
-            Vector3 rayOrigin = position + Vector3.up * raycastHeight;
+            Vector3 rayOrigin = position + Vector3.up * floorDetectionDistance;
 
-            bool floor = Physics.Raycast(rayOrigin, Vector3.down, raycastHeight * 2f, walkableLayer);
+            bool floor = Physics.Raycast(rayOrigin, Vector3.down, floorDetectionDistance * 2f, walkableLayer);
 
             if (!floor)
                 return false;

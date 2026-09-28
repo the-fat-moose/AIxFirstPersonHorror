@@ -1382,6 +1382,62 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 111118216}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &115306496
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 115306497}
+  - component: {fileID: 115306498}
+  m_Layer: 0
+  m_Name: B1_Grid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &115306497
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115306496}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 475073802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &115306498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115306496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b0b01c5014f5849a19d5de18cc74a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.NavigationGrid
+  gridWorldSize: {x: 85, y: 85}
+  nodeRadius: 0.25
+  wardenRadius: 0.4
+  wardenHeight: 2
+  walkableLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  floorName: B1
+  floorDetectionDistance: 2
 --- !u!1 &127604545
 GameObject:
   m_ObjectHideFlags: 0
@@ -4294,6 +4350,62 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 327853720}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &363568104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 363568105}
+  - component: {fileID: 363568106}
+  m_Layer: 0
+  m_Name: Floor2_Grid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &363568105
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363568104}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 475073802}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &363568106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363568104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b0b01c5014f5849a19d5de18cc74a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.NavigationGrid
+  gridWorldSize: {x: 85, y: 85}
+  nodeRadius: 0.25
+  wardenRadius: 0.4
+  wardenHeight: 2
+  walkableLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  floorName: Floor 2
+  floorDetectionDistance: 2
 --- !u!1 &366203068
 GameObject:
   m_ObjectHideFlags: 0
@@ -5759,6 +5871,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 475073802}
+  - component: {fileID: 475073803}
   m_Layer: 0
   m_Name: WardenNavigation
   m_TagString: Untagged
@@ -5780,9 +5893,27 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 886362466}
+  - {fileID: 363568105}
+  - {fileID: 115306497}
   - {fileID: 2038309998}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &475073803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475073800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e0599bf6a577d40832492abd33be2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.NavigationManager
+  navigationGrids:
+  - {fileID: 115306498}
+  - {fileID: 886362467}
+  - {fileID: 363568106}
 --- !u!1 &484014412
 GameObject:
   m_ObjectHideFlags: 0
@@ -10597,7 +10728,7 @@ GameObject:
   - component: {fileID: 886362466}
   - component: {fileID: 886362467}
   m_Layer: 0
-  m_Name: NavigationGrid
+  m_Name: Floor1_Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10630,7 +10761,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60b0b01c5014f5849a19d5de18cc74a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.NavigationGrid
-  gridWorldSize: {x: 80, y: 50}
+  gridWorldSize: {x: 85, y: 85}
   nodeRadius: 0.25
   wardenRadius: 0.4
   wardenHeight: 2
@@ -10640,7 +10771,8 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 256
-  raycastHeight: 10
+  floorName: Floor 1
+  floorDetectionDistance: 2
 --- !u!1 &937185180
 GameObject:
   m_ObjectHideFlags: 0
