@@ -38,27 +38,26 @@ namespace Moose
         [Header("Connection Traversal")]
         [SerializeField] private float connectionStartDistance = 1.5f;
 
-        [Header("DEBUG - Connection Test")]
-        [SerializeField] private NavigationConnection testConnection;
-        [SerializeField] private NavigationGrid testFloor1;
-        [SerializeField] private NavigationGrid testFloor2;
+        [Header("Multi-Floor Navigation")]
+        [SerializeField] private NavigationManager navigationManager;
+
+        private Vector3 multiFloorDestination;
+        private NavigationGrid destinationGrid;
+        private bool hasMultiFloorDestination;
+
+        [Header("DEBUG - Multi Floor Test")]
+        [SerializeField] private Transform multiFloorTestTarget;
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha8))
+            if (Input.GetKeyDown(KeyCode.Alpha7))
             {
-                MoveToConnection(
-                    testConnection,
-                    testFloor1
-                );
-            }
-
-            if (Input.GetKeyDown(KeyCode.Alpha9))
-            {
-                MoveToConnection(
-                    testConnection,
-                    testFloor2
-                );
+                if (multiFloorTestTarget != null)
+                {
+                    MoveToMultiFloor(
+                        multiFloorTestTarget.position
+                    );
+                }
             }
 
             if (traversingConnection)
@@ -89,7 +88,16 @@ namespace Moose
         {
             if (resetPath)
             {
-                path = pathfinder.FindPath(transform.position, targetPosition);
+                NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+
+                if (currentGrid == null)
+                {
+                    Debug.LogWarning("Warden is not on a navigation grid.");
+
+                    return;
+                }
+
+                path = pathfinder.FindPath(currentGrid, transform.position, targetPosition);
 
                 currentWaypoint = 0;
                 hasPendingTarget = false;
@@ -183,12 +191,53 @@ namespace Moose
             MoveTo(entrance);
         }
 
+        public void MoveToMultiFloor(Vector3 targetPosition)
+        {
+            if (navigationManager == null)
+                return;
+
+            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+
+            NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
+
+            if (currentGrid == null || targetGrid == null)
+                return;
+
+            // Same floor: just use normal A*.
+            if (currentGrid == targetGrid)
+            {
+                hasMultiFloorDestination = false;
+                MoveTo(targetPosition);
+                return;
+            }
+
+            NavigationConnection connection = navigationManager.GetConnectionBetween(currentGrid, targetGrid);
+
+            if (connection == null)
+            {
+                Debug.LogWarning("No direct navigation connection between " + currentGrid.FloorName + " and " + targetGrid.FloorName);
+
+                return;
+            }
+
+            multiFloorDestination = targetPosition;
+            destinationGrid = targetGrid;
+            hasMultiFloorDestination = true;
+
+            MoveToConnection(connection, currentGrid);
+        }
+
         private void UpdatePendingPath()
         {
             if (!hasPendingTarget)
                 return;
 
-            path = pathfinder.FindPath(transform.position, pendingTarget);
+            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+
+            if (currentGrid == null)
+                return;
+
+            path = pathfinder.FindPath(currentGrid, transform.position, pendingTarget);
 
             currentWaypoint = 0;
 
@@ -292,6 +341,16 @@ namespace Moose
             traversingConnection = false;
             connectionPath = null;
             connectionWaypoint = 0;
+
+            if (hasMultiFloorDestination)
+            {
+                Vector3 destination = multiFloorDestination;
+
+                hasMultiFloorDestination = false;
+                destinationGrid = null;
+
+                MoveTo(destination);
+            }
         }
 
 #endregion

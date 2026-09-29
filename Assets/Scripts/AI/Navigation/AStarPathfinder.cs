@@ -4,69 +4,13 @@ using UnityEngine;
 namespace Moose {
     public class AStarPathfinder : MonoBehaviour
     {
-        [SerializeField] private NavigationGrid grid;
-
         private GridNode startNode;
         private GridNode targetNode;
 
-        // DEBUG ---------------------------------------------------------------
-        [Header("DEBUG")]
-        [SerializeField] private Transform testStart;
-        [SerializeField] private Transform testTarget;
-
-        private List<GridNode> testPath;
-
-        private void Start()
+        public List<GridNode> FindPath(NavigationGrid navigationGrid, Vector3 startPosition, Vector3 targetPosition)
         {
-            testPath = FindPath(testStart.position, testTarget.position);
-
-            testPath = SmoothPath(testPath);
-        }
-
-        private void OnDrawGizmos()
-        {
-            if (testPath == null)
-                return;
-
-            foreach (GridNode node in testPath)
-            {
-                Gizmos.color = Color.green;
-
-                Gizmos.DrawCube(
-                    node.worldPosition,
-                    Vector3.one * 0.3f
-                );
-            }
-
-            // Show the node A* considers the start
-            if (startNode != null)
-            {
-                Gizmos.color = Color.blue;
-
-                Gizmos.DrawCube(
-                    startNode.worldPosition,
-                    Vector3.one * 0.4f
-                );
-            }
-
-            // Show the node A* considers the target
-            if (targetNode != null)
-            {
-                Gizmos.color = Color.yellow;
-
-                Gizmos.DrawCube(
-                    targetNode.worldPosition,
-                    Vector3.one * 0.4f
-                );
-            }
-        }
-
-        // END DEBUG -----------------------------------------------------------
-
-        public List<GridNode> FindPath(Vector3 startPosition, Vector3 targetPosition)
-        {
-            startNode = grid.GetNodeFromWorldPoint(startPosition);
-            targetNode = grid.GetNodeFromWorldPoint(targetPosition);
+            startNode = navigationGrid.GetNodeFromWorldPoint(startPosition);
+            targetNode = navigationGrid.GetNodeFromWorldPoint(targetPosition);
 
             // if the start position is non walkable or the end position are not walkable, then function should return an empty list
             if (!startNode.walkable || !targetNode.walkable)
@@ -106,10 +50,10 @@ namespace Moose {
                 {   
                     // once the target is reached, follow each node's parent backward to reconstruct the path A* discovered
                     List<GridNode> rawPath = RetracePath(startNode, targetNode);
-                    return SmoothPath(rawPath);
+                    return SmoothPath(navigationGrid, rawPath);
                 }
 
-                foreach (GridNode neighbor in grid.GetNeighbors(currentNode))
+                foreach (GridNode neighbor in navigationGrid.GetNeighbors(currentNode))
                 {
                     if (!neighbor.walkable || closedSet.Contains(neighbor))
                         continue;
@@ -133,7 +77,7 @@ namespace Moose {
             return new List<GridNode>();
         }
 
-        private List<GridNode> SmoothPath(List<GridNode> rawPath)
+        private List<GridNode> SmoothPath(NavigationGrid navigationGrid, List<GridNode> rawPath)
         {
             // If the path is too short to simplify, return it as-is.
             if (rawPath.Count <= 2)
@@ -159,7 +103,7 @@ namespace Moose {
 
                     // Check whether the Warden can safely travel directly
                     // from the current waypoint to this farther node.
-                    if (grid.CanMoveBetweenNodes(currentNode, candidateNode))
+                    if (navigationGrid.CanMoveBetweenNodes(currentNode, candidateNode))
                     {
                         // If it can, we can skip the nodes in between.
                         furthestIndex = i;

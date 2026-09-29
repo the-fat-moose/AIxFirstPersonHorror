@@ -6953,6 +6953,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 491057208}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &493498358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 493498359}
+  m_Layer: 0
+  m_Name: TestPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &493498359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 493498358}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 22.03932, y: 8.5, z: 4.594}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &512720208
 GameObject:
   m_ObjectHideFlags: 0
@@ -12141,9 +12172,8 @@ MonoBehaviour:
   waypointDistance: 0.1
   directChaseDistance: 3
   connectionStartDistance: 1.5
-  testConnection: {fileID: 245559730}
-  testFloor1: {fileID: 886362467}
-  testFloor2: {fileID: 363568106}
+  navigationManager: {fileID: 475073803}
+  multiFloorTestTarget: {fileID: 493498359}
 --- !u!114 &937185186
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27797,3 +27827,4 @@ SceneRoots:
   - {fileID: 68244813}
   - {fileID: 2002097636}
   - {fileID: 2018918178}
+  - {fileID: 493498359}
