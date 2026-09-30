@@ -45,6 +45,9 @@ namespace Moose
         private NavigationGrid destinationGrid;
         private bool hasMultiFloorDestination;
 
+        private List<NavigationConnection> multiFloorRoute;
+        private int multiFloorRouteIndex;
+
         [Header("DEBUG - Multi Floor Test")]
         [SerializeField] private Transform multiFloorTestTarget;
 
@@ -54,9 +57,7 @@ namespace Moose
             {
                 if (multiFloorTestTarget != null)
                 {
-                    MoveToMultiFloor(
-                        multiFloorTestTarget.position
-                    );
+                    MoveToMultiFloor(multiFloorTestTarget.position);
                 }
             }
 
@@ -191,6 +192,8 @@ namespace Moose
             MoveTo(entrance);
         }
 
+#region Multifloor functions
+
         public void MoveToMultiFloor(Vector3 targetPosition)
         {
             if (navigationManager == null)
@@ -201,31 +204,71 @@ namespace Moose
             NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
 
             if (currentGrid == null || targetGrid == null)
+            {
                 return;
+            }
 
-            // Same floor: just use normal A*.
+            // Same floor: normal A* is enough
             if (currentGrid == targetGrid)
             {
                 hasMultiFloorDestination = false;
+                multiFloorRoute = null;
+                multiFloorRouteIndex = 0;
+
                 MoveTo(targetPosition);
                 return;
             }
 
-            NavigationConnection connection = navigationManager.GetConnectionBetween(currentGrid, targetGrid);
+            multiFloorRoute = navigationManager.FindConnectionRoute(currentGrid, targetGrid);
 
-            if (connection == null)
+            if (multiFloorRoute == null || multiFloorRoute.Count == 0)
             {
-                Debug.LogWarning("No direct navigation connection between " + currentGrid.FloorName + " and " + targetGrid.FloorName);
+                Debug.LogWarning( "No navigation route found between " + currentGrid.FloorName + " and " + targetGrid.FloorName);
 
                 return;
             }
 
             multiFloorDestination = targetPosition;
-            destinationGrid = targetGrid;
-            hasMultiFloorDestination = true;
 
-            MoveToConnection(connection, currentGrid);
+            destinationGrid = targetGrid;
+
+            hasMultiFloorDestination = true;
+            multiFloorRouteIndex = 0;
+
+            StartNextConnectionInRoute();
         }
+
+        private void StartNextConnectionInRoute()
+        {
+            if (multiFloorRoute == null || multiFloorRouteIndex >= multiFloorRoute.Count)
+            {
+                FinishMultiFloorRoute();
+                return;
+            }
+
+            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+
+            if (currentGrid == null)
+                return;
+
+            NavigationConnection nextConnection = multiFloorRoute[multiFloorRouteIndex];
+
+            MoveToConnection(nextConnection, currentGrid);
+        }
+
+        private void FinishMultiFloorRoute()
+        {
+            Vector3 destination = multiFloorDestination;
+
+            hasMultiFloorDestination = false;
+            multiFloorRoute = null;
+            multiFloorRouteIndex = 0;
+            destinationGrid = null;
+
+            MoveTo(destination);
+        }
+
+#endregion
 
         private void UpdatePendingPath()
         {
@@ -342,15 +385,18 @@ namespace Moose
             connectionPath = null;
             connectionWaypoint = 0;
 
-            if (hasMultiFloorDestination)
+            if (!hasMultiFloorDestination)
+                return;
+
+            multiFloorRouteIndex++;
+
+            if (multiFloorRoute != null && multiFloorRouteIndex < multiFloorRoute.Count)
             {
-                Vector3 destination = multiFloorDestination;
-
-                hasMultiFloorDestination = false;
-                destinationGrid = null;
-
-                MoveTo(destination);
+                StartNextConnectionInRoute();
+                return;
             }
+
+            FinishMultiFloorRoute();
         }
 
 #endregion
