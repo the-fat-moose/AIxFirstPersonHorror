@@ -13538,6 +13538,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f048c2e4287b2ef478cf63bd9ac460c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.GameManager
+  playerMotor: {fileID: 1948099453}
+  playerLook: {fileID: 1948099452}
+  playerInteract: {fileID: 1948099451}
+  inputManager: {fileID: 1948099454}
 --- !u!4 &1057719379
 Transform:
   m_ObjectHideFlags: 0
@@ -25315,6 +25319,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943937748}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1948099451 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3638944584932438066, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66298807f666f7046b24cc8fa1a35418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerInteract
+--- !u!114 &1948099452 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7024619398667829059, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e06617b760e2f4b49a25b8dff2595f0b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerLook
+--- !u!114 &1948099453 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4858889509976538925, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8133ea3b7a6db66418f188d70d068d7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerMotor
+--- !u!114 &1948099454 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4775749957623285141, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 816969aca1f62c24897de4f72c847df7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.InputManager
 --- !u!1 &1949395819
 GameObject:
   m_ObjectHideFlags: 0
