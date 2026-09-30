@@ -12270,6 +12270,7 @@ GameObject:
   - component: {fileID: 937185189}
   - component: {fileID: 937185190}
   - component: {fileID: 937185191}
+  - component: {fileID: 937185192}
   m_Layer: 0
   m_Name: TestWarden
   m_TagString: Untagged
@@ -12486,6 +12487,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenSearch
   searchTime: 5
   rotationSpeed: 90
+--- !u!114 &937185192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937185180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1825c35fa43fe104a94c9f4625d43b59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenCapture
+  player: {fileID: 700005278}
+  captureDistance: 1.5
 --- !u!1 &967918194
 GameObject:
   m_ObjectHideFlags: 0
