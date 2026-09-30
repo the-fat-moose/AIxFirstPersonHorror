@@ -17,13 +17,15 @@ namespace Moose
 
         public WardenState CurrentState => currentState;
 
-        private WardenChase chase;
-        private WardenSearch search;
+        public WardenChase chase { get; private set; }
+        public WardenSearch search { get; private set; }
+        public WardenPatrol patrol { get; private set; }
 
         private void Start()
         {
             chase = GetComponent<WardenChase>();
             search = GetComponent<WardenSearch>();
+            patrol = GetComponent<WardenPatrol>();
         }
 
         public void ChangeState(WardenState newState)

@@ -80,7 +80,10 @@ namespace Moose
 
         private void MoveToNextPatrolPoint()
         {
-            movement.MoveTo(patrolPoints[currentPatrolPoint].position);
+            if (patrolPoints.Length == 0)
+                return;
+
+            movement.MoveToMultiFloor(patrolPoints[currentPatrolPoint].position);
         }
 
         private void HandleWaiting()

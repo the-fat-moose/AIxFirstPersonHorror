@@ -38,6 +38,7 @@ namespace Moose
             {
                 investigating = false;
                 stateController.ChangeState(WardenState.Patrol);
+                stateController.patrol.StartPatrol();
             }
         }
 
