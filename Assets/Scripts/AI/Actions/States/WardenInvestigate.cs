@@ -48,7 +48,7 @@ namespace Moose
             waitTimer = 0f;
             investigating = true;
 
-            movement.MoveTo(investigationPosition);
+            movement.MoveToMultiFloor(position);
         }
     }
 }
