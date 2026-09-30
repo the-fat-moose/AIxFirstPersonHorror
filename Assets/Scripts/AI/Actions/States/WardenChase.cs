@@ -21,6 +21,7 @@ namespace Moose
 
         private Vector3 lastSeenPosition;
         private bool hasLastSeenPosition;
+        private bool isPursuingLastSeenPosition;
 
         private bool wasPlayerVisible;
 
@@ -49,7 +50,12 @@ namespace Moose
                 if (wasPlayerVisible && hasLastSeenPosition)
                 {
                     movement.StopDirectChase();
-                    movement.MoveTo(lastSeenPosition);
+
+                    isPursuingLastSeenPosition = true;
+
+                    Debug.Log("CHASE LOST PLAYER. Last seen position: " + lastSeenPosition);
+
+                    movement.MoveToMultiFloor(lastSeenPosition);
                 }
 
                 wasPlayerVisible = false;
@@ -57,6 +63,7 @@ namespace Moose
             }
 
             wasPlayerVisible = true;
+            isPursuingLastSeenPosition = false;
 
             // Player is visible, so remember their current position.
             lastSeenPosition = player.position;
@@ -76,20 +83,50 @@ namespace Moose
 
             float targetMovement = Vector3.Distance(player.position, lastTargetPosition);
 
-            if (pathUpdateTimer >= pathUpdateInterval &&
-                targetMovement >= minimumTargetMovement)
+            if (pathUpdateTimer >= pathUpdateInterval && targetMovement >= minimumTargetMovement)
             {
                 pathUpdateTimer = 0f;
                 lastTargetPosition = player.position;
 
-                movement.MoveTo(player.position, false);
+                if (movement.IsTargetOnDifferentFloor(player.position))
+                {
+                    // Don't rebuild the multi-floor route while we're already
+                    // approaching or physically traversing a connection.
+                    if (!movement.IsMovingToConnection && !movement.IsTraversingConnection)
+                    {
+                        Debug.Log("CHASE: Visible player is on another floor.");
+
+                        movement.MoveToMultiFloor(player.position);
+                    }
+                }
+                else
+                {
+                    movement.MoveTo(player.position, false);
+                }
             }
         }
 
         public void StartChase()
         {
+            if (player == null)
+                return;
+
             pathUpdateTimer = 0f;
             lastTargetPosition = player.position;
+
+            isPursuingLastSeenPosition = false;
+
+            if (perception.PlayerVisible)
+            {
+                wasPlayerVisible = true;
+
+                lastSeenPosition = player.position;
+                hasLastSeenPosition = true;
+            }
+            else
+            {
+                wasPlayerVisible = false;
+            }
 
             movement.MoveTo(player.position);
         }
@@ -106,7 +143,18 @@ namespace Moose
 
         public bool HasReachedLastSeenPosition()
         {
-            return hasLastSeenPosition && movement.HasReachedDestination();
+            bool reached =
+                isPursuingLastSeenPosition &&
+                movement.HasReachedDestination();
+
+            if (reached)
+            {
+                Debug.Log(
+                    "CHASE: Reached last seen position."
+                );
+            }
+
+            return reached;
         }
     }
 }

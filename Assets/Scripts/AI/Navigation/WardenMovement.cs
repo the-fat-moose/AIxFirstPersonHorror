@@ -48,6 +48,9 @@ namespace Moose
         private List<NavigationConnection> multiFloorRoute;
         private int multiFloorRouteIndex;
 
+        public bool IsTraversingConnection => traversingConnection;
+        public bool IsMovingToConnection => movingToConnection;
+
         [Header("DEBUG - Multi Floor Test")]
         [SerializeField] private Transform multiFloorTestTarget;
 
@@ -67,7 +70,7 @@ namespace Moose
                 return;
             }
 
-            if (movingToConnection && HasReachedDestination())
+            if (movingToConnection && HasReachedCurrentPath())
             {
                 StartPendingConnectionTraversal();
                 return;
@@ -114,6 +117,23 @@ namespace Moose
         }
 
         public bool HasReachedDestination()
+        {
+            // We are still completing a building-wide route.
+            if (hasMultiFloorDestination)
+                return false;
+
+            // We are still approaching a connection.
+            if (movingToConnection)
+                return false;
+
+            // We are physically traversing stairs/elevator/etc.
+            if (traversingConnection)
+                return false;
+
+            return HasReachedCurrentPath();
+        }
+
+        private bool HasReachedCurrentPath()
         {
             return path != null && currentWaypoint >= path.Count;
         }
@@ -203,6 +223,16 @@ namespace Moose
 
             NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
 
+            Debug.Log(
+                "MULTI FLOOR REQUEST: " +
+                "Current = " +
+                (currentGrid != null ? currentGrid.FloorName : "NULL") +
+                " | Target = " +
+                (targetGrid != null ? targetGrid.FloorName : "NULL") +
+                " | Target Position = " +
+                targetPosition
+            );
+
             if (currentGrid == null || targetGrid == null)
             {
                 return;
@@ -236,6 +266,21 @@ namespace Moose
             multiFloorRouteIndex = 0;
 
             StartNextConnectionInRoute();
+        }
+
+        public bool IsTargetOnDifferentFloor(Vector3 targetPosition)
+        {
+            if (navigationManager == null)
+                return false;
+
+            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+
+            NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
+
+            if (currentGrid == null || targetGrid == null)
+                return false;
+
+            return currentGrid != targetGrid;
         }
 
         private void StartNextConnectionInRoute()
@@ -403,10 +448,34 @@ namespace Moose
 
         public void StopMovement()
         {
+            // Normal A* movement
             path = null;
             currentWaypoint = 0;
+
+            // Pending path update
             hasPendingTarget = false;
+            pendingTarget = Vector3.zero;
+
+            // Direct chase
             directChase = false;
+
+            // Approaching a floor connection
+            movingToConnection = false;
+            pendingConnection = null;
+            pendingConnectionFromGrid = null;
+
+            // Currently traversing a floor connection
+            traversingConnection = false;
+            connectionPath = null;
+            connectionWaypoint = 0;
+            connectionHeightOffset = 0f;
+
+            // Entire multi-floor route
+            hasMultiFloorDestination = false;
+            multiFloorRoute = null;
+            multiFloorRouteIndex = 0;
+            destinationGrid = null;
+            multiFloorDestination = Vector3.zero;
         }
 
         public void StopDirectChase()
