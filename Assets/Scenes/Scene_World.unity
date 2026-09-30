@@ -13542,6 +13542,9 @@ MonoBehaviour:
   playerLook: {fileID: 1948099452}
   playerInteract: {fileID: 1948099451}
   inputManager: {fileID: 1948099454}
+  fadePanel: {fileID: 1340504638}
+  fadeDuration: 1.5
+  blackScreenDuration: 1
 --- !u!4 &1057719379
 Transform:
   m_ObjectHideFlags: 0
@@ -17019,6 +17022,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1325091593}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1340504636 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5848823809417617155, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &1340504638
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340504636}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &1346259875
 GameObject:
   m_ObjectHideFlags: 0
@@ -18217,6 +18237,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1057719378}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: RestartGame
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Moose.GameManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4015021644123894788, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5848823809417617155, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5997076838549007280, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6241223353001989338, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7159078384623562464, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -18258,9 +18318,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7262224008976753443, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5848823809417617155, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1340504638}
   m_SourcePrefab: {fileID: 100100000, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
 --- !u!1 &1433939730
 GameObject:
