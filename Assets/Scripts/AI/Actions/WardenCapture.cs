@@ -35,6 +35,11 @@ namespace Moose
             playerCaptured = true;
 
             Debug.Log("PLAYER CAPTURED");
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.PlayerDied();
+            }
         }
     }
 }
