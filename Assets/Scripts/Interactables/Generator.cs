@@ -30,6 +30,9 @@ namespace Moose
                 return;
             }
 
+            // Install the Fuel Cell into the generator.
+            inventory.RemoveItem(requiredItemID);
+
             activated = true;
 
             if (FacilityPower.Instance != null)

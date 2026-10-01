@@ -19,5 +19,16 @@ namespace Moose
         {
             return items.Contains(itemID);
         }
+
+        public bool RemoveItem(string itemID)
+        {
+            if (items.Remove(itemID))
+            {
+                Debug.Log("Used item: " + itemID);
+                return true;
+            }
+
+            return false;
+        }
     }
 }
