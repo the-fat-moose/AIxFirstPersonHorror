@@ -12712,6 +12712,7 @@ MonoBehaviour:
   doorLayer:
     serializedVersion: 2
     m_Bits: 8
+  closeDistance: 3
 --- !u!1 &967918194
 GameObject:
   m_ObjectHideFlags: 0
@@ -18437,14 +18438,6 @@ PrefabInstance:
     - target: {fileID: 2566431802635955640, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_Name
       value: Player_Prefab
-      objectReference: {fileID: 0}
-    - target: {fileID: 3638944584932438066, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
-      propertyPath: mask.m_Bits
-      value: 72
-      objectReference: {fileID: 0}
-    - target: {fileID: 4876380606063823800, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7159078384623562464, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_LocalPosition.x

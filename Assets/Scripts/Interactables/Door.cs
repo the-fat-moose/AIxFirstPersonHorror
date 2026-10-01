@@ -56,6 +56,19 @@ namespace Moose
             UpdatePrompt();
         }
 
+        public void Close()
+        {
+            if (!isOpen || isMoving)
+                return;
+
+            isOpen = false;
+
+            StopAllCoroutines();
+            StartCoroutine(RotateDoor());
+
+            UpdatePrompt();
+        }
+
         private IEnumerator RotateDoor()
         {
             isMoving = true;

@@ -443,7 +443,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1418441159016957643
 RectTransform:
   m_ObjectHideFlags: 0
@@ -627,6 +627,10 @@ PrefabInstance:
     - target: {fileID: 3229801446506330291, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 3775241884390502233, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
+      propertyPath: mask.m_Bits
+      value: 72
       objectReference: {fileID: 0}
     - target: {fileID: 6620303149135224866, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
       propertyPath: m_LocalPosition.x
