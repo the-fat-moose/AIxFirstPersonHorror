@@ -19,7 +19,11 @@ namespace Moose
         [SerializeField] private float fadeDuration = 1.5f;
         [SerializeField] private float blackScreenDuration = 1f;
 
+        [Header("Win")]
+        [SerializeField] private GameObject winText;
+
         public bool GameOver { get; private set; }
+        public bool GameWon { get; private set; }
 
         private void Awake()
         {
@@ -39,19 +43,22 @@ namespace Moose
 
             GameOver = true;
 
-            if (inputManager != null)
-                inputManager.enabled = false;
-
-            if (playerMotor != null)
-                playerMotor.enabled = false;
-
-            if (playerLook != null)
-                playerLook.enabled = false;
-
-            if (playerInteract != null)
-                playerInteract.enabled = false;
+            DisablePlayerControls();
 
             StartCoroutine(DeathSequence());
+        }
+
+        public void PlayerWon()
+        {
+            if (GameOver)
+                return;
+
+            GameOver = true;
+            GameWon = true;
+
+            DisablePlayerControls();
+
+            StartCoroutine(WinSequence());
         }
 
         private IEnumerator DeathSequence()
@@ -76,6 +83,44 @@ namespace Moose
             yield return new WaitForSeconds(blackScreenDuration);
 
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private IEnumerator WinSequence()
+        {
+            float timer = 0f;
+
+            while (timer < fadeDuration)
+            {
+                timer += Time.deltaTime;
+
+                if (fadePanel != null)
+                {
+                    fadePanel.alpha = Mathf.Clamp01(timer / fadeDuration);
+                }
+
+                yield return null;
+            }
+
+            if (fadePanel != null)
+                fadePanel.alpha = 1f;
+
+            if (winText != null)
+                winText.SetActive(true);
+        }
+
+        private void DisablePlayerControls()
+        {
+            if (inputManager != null)
+                inputManager.enabled = false;
+
+            if (playerMotor != null)
+                playerMotor.enabled = false;
+
+            if (playerLook != null)
+                playerLook.enabled = false;
+
+            if (playerInteract != null)
+                playerInteract.enabled = false;
         }
     }
 }

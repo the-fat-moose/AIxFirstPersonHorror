@@ -31,10 +31,10 @@ namespace Moose {
             if (Physics.Raycast(ray, out hitInfo, distance, mask))
             {
                 // if that "something" has an Interactable or child Interactable script on it
-                if (hitInfo.collider.GetComponent<Interactable>() != null)
-                {
-                    Interactable interactable = hitInfo.collider.GetComponent<Interactable>();
+                Interactable interactable = hitInfo.collider.GetComponentInParent<Interactable>();
 
+                if (interactable != null)
+                {
                     // show the prompt text for that interactable
                     playerUI.UpdateText(interactable.promptMessage);
 

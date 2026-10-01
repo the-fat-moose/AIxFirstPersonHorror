@@ -1,0 +1,87 @@
+using System.Collections;
+using UnityEngine;
+
+namespace Moose
+{
+    public class Door : Interactable
+    {
+        [Header("Door")]
+        [SerializeField] private Transform doorPivot;
+
+        [Header("Rotation")]
+        [SerializeField] private float openAngle = 90f;
+        [SerializeField] private float openSpeed = 3f;
+
+        private bool isOpen;
+        private bool isMoving;
+
+        public bool IsOpen => isOpen;
+        public bool IsMoving => isMoving;
+
+        private Quaternion closedRotation;
+        private Quaternion openRotation;
+
+        private void Start()
+        {
+            closedRotation = doorPivot.localRotation;
+
+            openRotation = closedRotation * Quaternion.Euler(0f, openAngle, 0f);
+
+            UpdatePrompt();
+        }
+
+        protected override void Interact()
+        {
+            if (isMoving)
+                return;
+
+            isOpen = !isOpen;
+
+            StopAllCoroutines();
+            StartCoroutine(RotateDoor());
+
+            UpdatePrompt();
+        }
+
+        public void Open()
+        {
+            if (isOpen || isMoving)
+                return;
+
+            isOpen = true;
+
+            StopAllCoroutines();
+            StartCoroutine(RotateDoor());
+
+            UpdatePrompt();
+        }
+
+        private IEnumerator RotateDoor()
+        {
+            isMoving = true;
+
+            Quaternion startRotation = doorPivot.localRotation;
+            Quaternion targetRotation = isOpen ? openRotation : closedRotation;
+
+            float timer = 0f;
+
+            while (timer < 1f)
+            {
+                timer += Time.deltaTime * openSpeed;
+
+                doorPivot.localRotation = Quaternion.Slerp(startRotation, targetRotation, timer);
+
+                yield return null;
+            }
+
+            doorPivot.localRotation = targetRotation;
+
+            isMoving = false;
+        }
+
+        private void UpdatePrompt()
+        {
+            promptMessage = isOpen ? "Close Door" : "Open Door";
+        }
+    }
+}
