@@ -679,6 +679,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3229801446506330291, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2459982163640319477}
+    - targetCorrespondingSourceObject: {fileID: 3229801446506330291, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6736363339540149152}
   m_SourcePrefab: {fileID: 100100000, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
 --- !u!1 &3041888947743647704 stripped
 GameObject:
@@ -697,6 +700,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d0da960d65ff8d4d8cbb4ac8514f32f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerHiding
+--- !u!114 &6736363339540149152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3041888947743647704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c49be6fdbbe0c44b5b17a68abd0bc6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.PlayerInventory
 --- !u!4 &6702605357038305097 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6620303149135224866, guid: c1ceac00463e06f45a0bd0726c83ec24, type: 3}
