@@ -4,6 +4,9 @@ namespace Moose
 {
     public class EvacuationTerminal : Interactable
     {
+        [Header("Repair")]
+        [SerializeField] private string requiredItemID = "EvacuationComponent";
+
         private bool systemActivated;
 
         private void Start()
@@ -16,14 +19,31 @@ namespace Moose
             if (systemActivated)
                 return;
 
+            // Facility must have power first.
             if (FacilityPower.Instance == null || !FacilityPower.Instance.HasPower)
             {
                 promptMessage = "No Power";
                 return;
             }
 
+            PlayerInventory inventory = FindAnyObjectByType<PlayerInventory>();
+
+            if (inventory == null)
+                return;
+
+            // Player has power, but still needs the repair component.
+            if (!inventory.HasItem(requiredItemID))
+            {
+                promptMessage = "Evacuation System Requires Repair";
+                return;
+            }
+
+            // Install the component.
+            inventory.RemoveItem(requiredItemID);
+
             systemActivated = true;
 
+            Debug.Log("EVACUATION SYSTEM REPAIRED");
             Debug.Log("EVACUATION SYSTEM ACTIVATED");
 
             UpdatePrompt();
