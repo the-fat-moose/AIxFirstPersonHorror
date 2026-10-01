@@ -12,6 +12,13 @@ namespace Moose
         [SerializeField] private float openAngle = 90f;
         [SerializeField] private float openSpeed = 3f;
 
+        [Header("Lock")]
+        [SerializeField] private bool startsLocked = false;
+        [SerializeField] private string requiredItemID;
+        [SerializeField] private string lockedMessage = "Locked";
+
+        private bool isLocked;
+
         private bool isOpen;
         private bool isMoving;
 
@@ -27,6 +34,8 @@ namespace Moose
 
             openRotation = closedRotation * Quaternion.Euler(0f, openAngle, 0f);
 
+            isLocked = startsLocked;
+
             UpdatePrompt();
         }
 
@@ -34,6 +43,21 @@ namespace Moose
         {
             if (isMoving)
                 return;
+
+            if (isLocked)
+            {
+                PlayerInventory inventory = FindAnyObjectByType<PlayerInventory>();
+
+                if (inventory == null || !inventory.HasItem(requiredItemID))
+                {
+                    promptMessage = lockedMessage;
+                    return;
+                }
+
+                isLocked = false;
+
+                Debug.Log("Unlocked door with: " + requiredItemID);
+            }
 
             isOpen = !isOpen;
 
@@ -94,6 +118,12 @@ namespace Moose
 
         private void UpdatePrompt()
         {
+            if (isLocked)
+            {
+                promptMessage = lockedMessage;
+                return;
+            }
+
             promptMessage = isOpen ? "Close Door" : "Open Door";
         }
     }

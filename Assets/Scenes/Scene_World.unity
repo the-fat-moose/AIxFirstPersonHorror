@@ -12543,6 +12543,9 @@ MonoBehaviour:
   doorPivot: {fileID: 576581065}
   openAngle: 90
   openSpeed: 3
+  startsLocked: 0
+  requiredItemID: 
+  lockedMessage: Locked
 --- !u!1 &911299468
 GameObject:
   m_ObjectHideFlags: 0
@@ -15591,6 +15594,9 @@ MonoBehaviour:
   doorPivot: {fileID: 868713736}
   openAngle: 90
   openSpeed: 3
+  startsLocked: 1
+  requiredItemID: GeneratorKey
+  lockedMessage: Locked
 --- !u!4 &1171619923
 Transform:
   m_ObjectHideFlags: 0
