@@ -1,16 +1,23 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerInventory : MonoBehaviour
+namespace Moose
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public class PlayerInventory : MonoBehaviour
     {
-        
-    }
+        private HashSet<string> items = new HashSet<string>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        public void AddItem(string itemID)
+        {
+            if (items.Add(itemID))
+            {
+                Debug.Log("Picked up: " + itemID);
+            }
+        }
+
+        public bool HasItem(string itemID)
+        {
+            return items.Contains(itemID);
+        }
     }
 }
