@@ -7,6 +7,10 @@ namespace Moose
         [Header("Repair")]
         [SerializeField] private string requiredItemID = "EvacuationComponent";
 
+        [Header("Objective")]
+        [SerializeField] private bool advancesObjective;
+        [SerializeField] private string nextObjective;
+
         private bool systemActivated;
 
         public bool SystemActivated => systemActivated;
@@ -47,6 +51,11 @@ namespace Moose
 
             Debug.Log("EVACUATION SYSTEM REPAIRED");
             Debug.Log("EVACUATION SYSTEM ACTIVATED");
+
+            if (advancesObjective && ObjectiveManager.Instance != null)
+            {
+                ObjectiveManager.Instance.SetObjective(nextObjective);
+            }
 
             UpdatePrompt();
         }

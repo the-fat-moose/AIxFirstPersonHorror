@@ -17,6 +17,10 @@ namespace Moose
         [SerializeField] private string requiredItemID;
         [SerializeField] private string lockedMessage = "Locked";
 
+        [Header("Objective")]
+        [SerializeField] private bool advancesObjectiveOnUnlock;
+        [SerializeField] private string nextObjective;
+
         private bool isLocked;
 
         private bool isOpen;
@@ -57,6 +61,11 @@ namespace Moose
                 isLocked = false;
 
                 Debug.Log("Unlocked door with: " + requiredItemID);
+
+                if (advancesObjectiveOnUnlock && ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.SetObjective(nextObjective);
+                }
             }
 
             isOpen = !isOpen;

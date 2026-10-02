@@ -4,6 +4,12 @@ namespace Moose
 {
     public class HidingSpot : Interactable
     {
+        [Header("Hiding")]
+        [SerializeField] private Transform hidePosition;
+        [SerializeField] private Transform returnPosition;
+
+        public Transform ReturnPosition => returnPosition;
+
         private PlayerHiding playerHiding;
 
         private void Start()
@@ -16,13 +22,9 @@ namespace Moose
             if (playerHiding == null)
                 return;
 
-            if (playerHiding.IsHiding)
+            if (!playerHiding.IsHiding)
             {
-                playerHiding.ExitHiding();
-            }
-            else
-            {
-                playerHiding.EnterHiding();
+                playerHiding.EnterHiding(this, hidePosition);
             }
         }
     }

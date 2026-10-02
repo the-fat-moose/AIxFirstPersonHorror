@@ -8,6 +8,10 @@ namespace Moose
         [SerializeField] private string itemID;
         [SerializeField] private string itemName;
 
+        [Header("Objective")]
+        [SerializeField] private bool advancesObjective;
+        [SerializeField] private string nextObjective;
+
         private void Start()
         {
             promptMessage = "Pick up " + itemName;
@@ -15,7 +19,7 @@ namespace Moose
 
         protected override void Interact()
         {
-            PlayerInventory inventory = FindAnyObjectByType<PlayerInventory>();
+            PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
 
             if (inventory == null)
             {
@@ -24,6 +28,11 @@ namespace Moose
             }
 
             inventory.AddItem(itemID);
+
+            if (advancesObjective && ObjectiveManager.Instance != null)
+            {
+                ObjectiveManager.Instance.SetObjective(nextObjective);
+            }
 
             Destroy(gameObject);
         }

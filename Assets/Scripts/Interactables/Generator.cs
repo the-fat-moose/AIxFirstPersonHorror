@@ -7,6 +7,10 @@ namespace Moose
         [Header("Generator")]
         [SerializeField] private string requiredItemID = "FuelCell";
 
+        [Header("Objective")]
+        [SerializeField] private bool advancesObjective;
+        [SerializeField] private string nextObjective;
+
         private bool activated;
 
         private void Start()
@@ -38,6 +42,11 @@ namespace Moose
             if (FacilityPower.Instance != null)
             {
                 FacilityPower.Instance.TurnOnPower();
+            }
+
+            if (advancesObjective && ObjectiveManager.Instance != null)
+            {
+                ObjectiveManager.Instance.SetObjective(nextObjective);
             }
 
             UpdatePrompt();

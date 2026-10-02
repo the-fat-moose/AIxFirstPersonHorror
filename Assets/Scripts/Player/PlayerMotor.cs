@@ -26,6 +26,8 @@ namespace Moose {
         public float sprintSpeed = 8f;
         private bool sprinting = false;
 
+        private bool movementEnabled = true;
+
         private void Start()
         {
             controller = GetComponent<CharacterController>();
@@ -41,6 +43,9 @@ namespace Moose {
         // receive inputs from InputManager.cs and apply them to the character controller
         public void ProcessMove(Vector2 input)
         {   
+            if (!movementEnabled)
+                return;
+            
             // Apply Movement
             Vector3 moveDirection = Vector3.zero;
             moveDirection.x = input.x;
@@ -101,6 +106,11 @@ namespace Moose {
                 speed = sprintSpeed;
             else
                 speed = walkSpeed;
+        }
+
+        public void SetMovementEnabled(bool enabled)
+        {
+            movementEnabled = enabled;
         }
     }
 }

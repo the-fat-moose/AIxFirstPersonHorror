@@ -2971,6 +2971,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.Generator
   promptMessage: 
   requiredItemID: FuelCell
+  advancesObjective: 1
+  nextObjective: Find an Evacuation System Component
 --- !u!1 &194643553
 GameObject:
   m_ObjectHideFlags: 0
@@ -4793,6 +4795,8 @@ MonoBehaviour:
   promptMessage: 
   itemID: GeneratorKey
   itemName: Generator Key
+  advancesObjective: 1
+  nextObjective: Unlock the Generator room
 --- !u!65 &318851405
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6271,6 +6275,8 @@ MonoBehaviour:
   promptMessage: 
   itemID: FuelCell
   itemName: Fuel Cell
+  advancesObjective: 1
+  nextObjective: Restore power to the facility
 --- !u!65 &421653939
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7701,6 +7707,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EvacuationTerminal
   promptMessage: 
   requiredItemID: EvacuationComponent
+  advancesObjective: 1
+  nextObjective: Return to Reception and escape
 --- !u!65 &537248149
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10409,6 +10417,8 @@ MonoBehaviour:
   promptMessage: 
   itemID: EvacuationComponent
   itemName: Evacuation Component
+  advancesObjective: 1
+  nextObjective: Repair the Evacuation System
 --- !u!65 &710226981
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -13056,6 +13066,8 @@ MonoBehaviour:
   startsLocked: 0
   requiredItemID: 
   lockedMessage: Locked
+  advancesObjectiveOnUnlock: 0
+  nextObjective: 
 --- !u!1 &911299468
 GameObject:
   m_ObjectHideFlags: 0
@@ -13498,6 +13510,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 967918194}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &984874550
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 984874551}
+  m_Layer: 6
+  m_Name: HidePosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &984874551
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984874550}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1219545072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &998497254
 GameObject:
   m_ObjectHideFlags: 0
@@ -16107,6 +16150,8 @@ MonoBehaviour:
   startsLocked: 1
   requiredItemID: GeneratorKey
   lockedMessage: Locked
+  advancesObjectiveOnUnlock: 1
+  nextObjective: Find a Fuel Cell
 --- !u!4 &1171619923
 Transform:
   m_ObjectHideFlags: 0
@@ -16116,7 +16161,7 @@ Transform:
   m_GameObject: {fileID: 1171619921}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7, y: 0.5, z: -10.5}
+  m_LocalPosition: {x: 34, y: -7.5, z: 10.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -16343,9 +16388,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.75, z: -3}
-  m_LocalScale: {x: 1, y: 2.5, z: 1}
+  m_LocalScale: {x: 1.1, y: 2.5, z: 1.1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 984874551}
+  - {fileID: 1512700108}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1219545073
@@ -16361,6 +16408,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.HidingSpot
   promptMessage: Hide
+  hidePosition: {fileID: 984874551}
+  returnPosition: {fileID: 1512700108}
 --- !u!1 &1221059224
 GameObject:
   m_ObjectHideFlags: 0
@@ -17175,6 +17224,51 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 604416590}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1275964735
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275964737}
+  - component: {fileID: 1275964736}
+  m_Layer: 0
+  m_Name: ObjectiveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1275964736
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275964735}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0130788376afe224da49681dae0358ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.ObjectiveManager
+  objectiveText: {fileID: 1427060722}
+--- !u!4 &1275964737
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275964735}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1297428568
 GameObject:
@@ -19204,15 +19298,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7912110598829825356, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 1000
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+--- !u!114 &1427060722 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2465127713477694021, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+  m_PrefabInstance: {fileID: 1427060721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1433939730
 GameObject:
   m_ObjectHideFlags: 0
@@ -20658,6 +20759,37 @@ Transform:
   - {fileID: 272298417}
   - {fileID: 183316905}
   m_Father: {fileID: 550583238}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1512700107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1512700108}
+  m_Layer: 6
+  m_Name: ReturnPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1512700108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512700107}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1219545072}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1515957515
 GameObject:
@@ -29912,3 +30044,4 @@ SceneRoots:
   - {fileID: 2141445790}
   - {fileID: 184305674}
   - {fileID: 537248152}
+  - {fileID: 1275964737}
