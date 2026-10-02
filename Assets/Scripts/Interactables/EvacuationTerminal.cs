@@ -9,6 +9,8 @@ namespace Moose
 
         private bool systemActivated;
 
+        public bool SystemActivated => systemActivated;
+
         private void Start()
         {
             UpdatePrompt();

@@ -7700,6 +7700,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EvacuationTerminal
   promptMessage: 
+  requiredItemID: EvacuationComponent
 --- !u!65 &537248149
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21455,6 +21456,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 552dadfa801616d40bb8107d4685bab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EscapeTrigger
+  evacuationTerminal: {fileID: 537248148}
 --- !u!1 &1567587143
 GameObject:
   m_ObjectHideFlags: 0
