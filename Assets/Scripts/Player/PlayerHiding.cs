@@ -6,6 +6,7 @@ namespace Moose
     {
         private CharacterController controller;
         private PlayerMotor motor;
+        private PlayerLook playerLook;
 
         public bool IsHiding { get; private set; }
 
@@ -15,6 +16,7 @@ namespace Moose
         {
             controller = GetComponent<CharacterController>();
             motor = GetComponent<PlayerMotor>();
+            playerLook = GetComponent<PlayerLook>();
         }
 
         public void EnterHiding(HidingSpot hidingSpot, Transform hidePosition)
@@ -30,6 +32,9 @@ namespace Moose
 
             if (motor != null)
                 motor.SetMovementEnabled(false);
+
+            if (playerLook != null)
+                playerLook.ClampLook(45f, 30f);
         }
 
         public void ExitHiding()
@@ -45,6 +50,9 @@ namespace Moose
                 motor.SetMovementEnabled(true);
 
             currentHidingSpot = null;
+
+            if (playerLook != null)
+                playerLook.RemoveLookClamp();
         }
 
         private void MovePlayerTo(Transform target)
