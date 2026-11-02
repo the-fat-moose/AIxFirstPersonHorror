@@ -903,7 +903,7 @@ GameObject:
   - component: {fileID: 39708937}
   - component: {fileID: 39708936}
   m_Layer: 8
-  m_Name: Cube (6)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -918,8 +918,8 @@ Transform:
   m_GameObject: {fileID: 39708934}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.5, y: 8, z: 27.5}
-  m_LocalScale: {x: 5, y: 1, z: 1}
+  m_LocalPosition: {x: -8.5, y: 11, z: 27.5}
+  m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -1277,7 +1277,7 @@ GameObject:
   - component: {fileID: 49819211}
   - component: {fileID: 49819210}
   m_Layer: 8
-  m_Name: Cube (54)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1292,8 +1292,8 @@ Transform:
   m_GameObject: {fileID: 49819208}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 17.5, y: 8, z: -8.500001}
-  m_LocalScale: {x: 15, y: 1, z: 1}
+  m_LocalPosition: {x: 17.5, y: 11, z: -8.500001}
+  m_LocalScale: {x: 15, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -1389,7 +1389,7 @@ GameObject:
   - component: {fileID: 50930357}
   - component: {fileID: 50930356}
   m_Layer: 8
-  m_Name: Cube (13)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1404,8 +1404,8 @@ Transform:
   m_GameObject: {fileID: 50930354}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 8, z: 31.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: -5.5, y: 11, z: 31.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -1771,7 +1771,7 @@ GameObject:
   - component: {fileID: 65035614}
   - component: {fileID: 65035613}
   m_Layer: 8
-  m_Name: Cube (56)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1786,8 +1786,8 @@ Transform:
   m_GameObject: {fileID: 65035611}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 28.5, y: 8, z: -11.500001}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: 28.5, y: 11, z: -11.500001}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -1914,7 +1914,7 @@ GameObject:
   - component: {fileID: 75547070}
   - component: {fileID: 75547069}
   m_Layer: 8
-  m_Name: Cube (17)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1929,8 +1929,8 @@ Transform:
   m_GameObject: {fileID: 75547067}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.5, y: 8, z: 13.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: -10.5, y: 11, z: 13.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -3065,7 +3065,7 @@ GameObject:
   - component: {fileID: 111118219}
   - component: {fileID: 111118218}
   m_Layer: 8
-  m_Name: Cube (51)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3080,8 +3080,8 @@ Transform:
   m_GameObject: {fileID: 111118216}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.499999, y: 8, z: -5.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: -10.499999, y: 11, z: -5.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -3660,7 +3660,7 @@ GameObject:
   - component: {fileID: 148152350}
   - component: {fileID: 148152349}
   m_Layer: 8
-  m_Name: Cube (1)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3675,8 +3675,8 @@ Transform:
   m_GameObject: {fileID: 148152347}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 8, z: 19.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: -5.5, y: 11, z: 19.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -4719,7 +4719,7 @@ GameObject:
   - component: {fileID: 171059199}
   - component: {fileID: 171059198}
   m_Layer: 8
-  m_Name: Cube (33)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4734,8 +4734,8 @@ Transform:
   m_GameObject: {fileID: 171059196}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: 8, z: 16.5}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: -10, y: 11, z: 16.5}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -5051,7 +5051,7 @@ GameObject:
   - component: {fileID: 180101187}
   - component: {fileID: 180101186}
   m_Layer: 8
-  m_Name: Cube (41)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5066,8 +5066,8 @@ Transform:
   m_GameObject: {fileID: 180101184}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 8, z: 4}
-  m_LocalScale: {x: 1, y: 1, z: 12}
+  m_LocalPosition: {x: 10.5, y: 11, z: 4}
+  m_LocalScale: {x: 1, y: 5, z: 12}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -14521,7 +14521,7 @@ GameObject:
   - component: {fileID: 451066826}
   - component: {fileID: 451066825}
   m_Layer: 8
-  m_Name: Cube (7)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14536,8 +14536,8 @@ Transform:
   m_GameObject: {fileID: 451066823}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 8, z: 27.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 4.5, y: 11, z: 27.5}
+  m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -15546,7 +15546,7 @@ GameObject:
   - component: {fileID: 469357166}
   - component: {fileID: 469357165}
   m_Layer: 8
-  m_Name: Cube (3)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15561,8 +15561,8 @@ Transform:
   m_GameObject: {fileID: 469357163}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 8, z: 22.5}
-  m_LocalScale: {x: 11, y: 1, z: 1}
+  m_LocalPosition: {x: -0.5, y: 11, z: 22.5}
+  m_LocalScale: {x: 11, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -19060,7 +19060,7 @@ GameObject:
   - component: {fileID: 607104081}
   - component: {fileID: 607104080}
   m_Layer: 8
-  m_Name: Cube (60)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19075,8 +19075,8 @@ Transform:
   m_GameObject: {fileID: 607104078}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.4999996, y: 8, z: -8.500001}
-  m_LocalScale: {x: 19, y: 1, z: 1}
+  m_LocalPosition: {x: -1.4999995, y: 11, z: -8.500001}
+  m_LocalScale: {x: 19, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -22715,7 +22715,7 @@ GameObject:
   - component: {fileID: 724753807}
   - component: {fileID: 724753806}
   m_Layer: 8
-  m_Name: Cube (26)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22730,8 +22730,8 @@ Transform:
   m_GameObject: {fileID: 724753804}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 8, z: 34}
-  m_LocalScale: {x: 1, y: 1, z: 2}
+  m_LocalPosition: {x: 10.5, y: 11, z: 34}
+  m_LocalScale: {x: 1, y: 5, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -23053,7 +23053,7 @@ GameObject:
   - component: {fileID: 734375479}
   - component: {fileID: 734375478}
   m_Layer: 8
-  m_Name: Cube (47)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23068,8 +23068,8 @@ Transform:
   m_GameObject: {fileID: 734375476}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7, y: 8, z: -2.4999995}
-  m_LocalScale: {x: 28, y: 1, z: 1}
+  m_LocalPosition: {x: 7, y: 11, z: -2.4999995}
+  m_LocalScale: {x: 28, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -23682,7 +23682,7 @@ GameObject:
   - component: {fileID: 745702265}
   - component: {fileID: 745702264}
   m_Layer: 8
-  m_Name: Cube (22)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23697,8 +23697,8 @@ Transform:
   m_GameObject: {fileID: 745702262}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 8, z: 24}
-  m_LocalScale: {x: 1, y: 1, z: 2}
+  m_LocalPosition: {x: 4.5, y: 11, z: 24}
+  m_LocalScale: {x: 1, y: 5, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -25098,7 +25098,7 @@ GameObject:
   - component: {fileID: 800135298}
   - component: {fileID: 800135297}
   m_Layer: 8
-  m_Name: Cube (46)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25113,8 +25113,8 @@ Transform:
   m_GameObject: {fileID: 800135295}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24, y: 8, z: -2.4999995}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: 24, y: 11, z: -2.4999995}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -26176,7 +26176,7 @@ GameObject:
   - component: {fileID: 853526761}
   - component: {fileID: 853526760}
   m_Layer: 8
-  m_Name: Cube (8)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26191,8 +26191,8 @@ Transform:
   m_GameObject: {fileID: 853526758}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 8, z: 28.5}
-  m_LocalScale: {x: 11, y: 1, z: 1}
+  m_LocalPosition: {x: -0.5, y: 11, z: 28.5}
+  m_LocalScale: {x: 11, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -26634,7 +26634,7 @@ GameObject:
   - component: {fileID: 872843482}
   - component: {fileID: 872843481}
   m_Layer: 8
-  m_Name: Cube (32)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26649,8 +26649,8 @@ Transform:
   m_GameObject: {fileID: 872843479}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24.5, y: 8, z: 4}
-  m_LocalScale: {x: 1, y: 1, z: 12}
+  m_LocalPosition: {x: 24.5, y: 11, z: 4}
+  m_LocalScale: {x: 1, y: 5, z: 12}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -29276,7 +29276,7 @@ GameObject:
   - component: {fileID: 1001683219}
   - component: {fileID: 1001683218}
   m_Layer: 8
-  m_Name: Cube (37)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29291,8 +29291,8 @@ Transform:
   m_GameObject: {fileID: 1001683216}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.5, y: 8, z: 16.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 27.5, y: 11, z: 16.5}
+  m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -29590,7 +29590,7 @@ GameObject:
   - component: {fileID: 1010280382}
   - component: {fileID: 1010280381}
   m_Layer: 8
-  m_Name: Cube (9)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29605,8 +29605,8 @@ Transform:
   m_GameObject: {fileID: 1010280379}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 8, z: 33.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 4.5, y: 11, z: 33.5}
+  m_LocalScale: {x: 1, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -29707,7 +29707,7 @@ GameObject:
   - component: {fileID: 1011981431}
   - component: {fileID: 1011981430}
   m_Layer: 8
-  m_Name: Cube (29)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -29722,8 +29722,8 @@ Transform:
   m_GameObject: {fileID: 1011981428}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.5, y: 8, z: 4}
-  m_LocalScale: {x: 1, y: 1, z: 12}
+  m_LocalPosition: {x: -10.5, y: 11, z: 4}
+  m_LocalScale: {x: 1, y: 5, z: 12}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -31295,7 +31295,7 @@ GameObject:
   - component: {fileID: 1076476164}
   - component: {fileID: 1076476163}
   m_Layer: 8
-  m_Name: Cube (52)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31310,8 +31310,8 @@ Transform:
   m_GameObject: {fileID: 1076476161}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 28, y: 8, z: -8.500001}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: 28, y: 11, z: -8.500001}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -33648,7 +33648,7 @@ GameObject:
   - component: {fileID: 1173513465}
   - component: {fileID: 1173513464}
   m_Layer: 8
-  m_Name: Cube (40)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33663,8 +33663,8 @@ Transform:
   m_GameObject: {fileID: 1173513462}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 24, y: 8, z: 10.5}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: 24, y: 11, z: 10.5}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -34781,7 +34781,7 @@ GameObject:
   - component: {fileID: 1221059227}
   - component: {fileID: 1221059226}
   m_Layer: 8
-  m_Name: Cube (21)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -34796,8 +34796,8 @@ Transform:
   m_GameObject: {fileID: 1221059224}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 28.5, y: 8, z: 13.499999}
-  m_LocalScale: {x: 1, y: 1, z: 43}
+  m_LocalPosition: {x: 28.5, y: 11, z: 13.499999}
+  m_LocalScale: {x: 1, y: 5, z: 43}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -39312,7 +39312,7 @@ GameObject:
   - component: {fileID: 1353234000}
   - component: {fileID: 1353233999}
   m_Layer: 8
-  m_Name: Cube (10)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39327,8 +39327,8 @@ Transform:
   m_GameObject: {fileID: 1353233997}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 8, z: 34.5}
-  m_LocalScale: {x: 11, y: 1, z: 1}
+  m_LocalPosition: {x: -0.5, y: 11, z: 34.5}
+  m_LocalScale: {x: 11, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -40285,7 +40285,7 @@ GameObject:
   - component: {fileID: 1385054162}
   - component: {fileID: 1385054161}
   m_Layer: 8
-  m_Name: Cube (64)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -40300,8 +40300,8 @@ Transform:
   m_GameObject: {fileID: 1385054159}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 9, y: 8, z: -17.5}
-  m_LocalScale: {x: 14, y: 1, z: 1}
+  m_LocalPosition: {x: 9, y: 11, z: -17.5}
+  m_LocalScale: {x: 14, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -41074,7 +41074,7 @@ GameObject:
   - component: {fileID: 1401268836}
   - component: {fileID: 1401268835}
   m_Layer: 8
-  m_Name: Cube (45)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41089,8 +41089,8 @@ Transform:
   m_GameObject: {fileID: 1401268833}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: 8, z: -2.4999998}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: -10, y: 11, z: -2.4999998}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -41702,6 +41702,14 @@ PrefabInstance:
     - target: {fileID: 2566431802635955640, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_Name
       value: Player_Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 7024619398667829059, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: xSensitivity
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7024619398667829059, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: ySensitivity
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7159078384623562464, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -43080,7 +43088,7 @@ GameObject:
   - component: {fileID: 1454823560}
   - component: {fileID: 1454823559}
   m_Layer: 8
-  m_Name: Cube (5)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43095,8 +43103,8 @@ Transform:
   m_GameObject: {fileID: 1454823557}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 8, z: 19.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: 4.5, y: 11, z: 19.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -45546,7 +45554,7 @@ GameObject:
   - component: {fileID: 1525991322}
   - component: {fileID: 1525991321}
   m_Layer: 8
-  m_Name: Cube (57)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45561,8 +45569,8 @@ Transform:
   m_GameObject: {fileID: 1525991319}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 22.5, y: 8, z: -11.500001}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: 22.5, y: 11, z: -11.500001}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -45973,7 +45981,7 @@ GameObject:
   - component: {fileID: 1548121640}
   - component: {fileID: 1548121639}
   m_Layer: 8
-  m_Name: Cube (58)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -45988,8 +45996,8 @@ Transform:
   m_GameObject: {fileID: 1548121637}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 25.5, y: 8, z: -14.500001}
-  m_LocalScale: {x: 7, y: 1, z: 1}
+  m_LocalPosition: {x: 25.5, y: 11, z: -14.500001}
+  m_LocalScale: {x: 7, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -47818,7 +47826,7 @@ GameObject:
   - component: {fileID: 1600288049}
   - component: {fileID: 1600288048}
   m_Layer: 8
-  m_Name: Cube (63)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47833,8 +47841,8 @@ Transform:
   m_GameObject: {fileID: 1600288046}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 15.5, y: 8, z: -13}
-  m_LocalScale: {x: 1, y: 1, z: 8}
+  m_LocalPosition: {x: 15.5, y: 11, z: -13}
+  m_LocalScale: {x: 1, y: 5, z: 8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -50116,7 +50124,7 @@ GameObject:
   - component: {fileID: 1652917672}
   - component: {fileID: 1652917671}
   m_Layer: 8
-  m_Name: Cube (15)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50131,8 +50139,8 @@ Transform:
   m_GameObject: {fileID: 1652917669}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.5, y: 8, z: 34.5}
-  m_LocalScale: {x: 5, y: 1, z: 1}
+  m_LocalPosition: {x: 7.5, y: 11, z: 34.5}
+  m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -51731,7 +51739,7 @@ GameObject:
   - component: {fileID: 1708445157}
   - component: {fileID: 1708445156}
   m_Layer: 8
-  m_Name: Cube (16)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -51746,8 +51754,8 @@ Transform:
   m_GameObject: {fileID: 1708445154}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.5, y: 8, z: 23.5}
-  m_LocalScale: {x: 1, y: 1, z: 15}
+  m_LocalPosition: {x: 10.5, y: 11, z: 23.5}
+  m_LocalScale: {x: 1, y: 5, z: 15}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -53029,7 +53037,7 @@ GameObject:
   - component: {fileID: 1744149711}
   - component: {fileID: 1744149710}
   m_Layer: 8
-  m_Name: Cube (12)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53044,8 +53052,8 @@ Transform:
   m_GameObject: {fileID: 1744149708}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.5, y: 8, z: 25.5}
-  m_LocalScale: {x: 1, y: 1, z: 5}
+  m_LocalPosition: {x: -5.5, y: 11, z: 25.5}
+  m_LocalScale: {x: 1, y: 5, z: 5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -53464,7 +53472,7 @@ GameObject:
   - component: {fileID: 1757822841}
   - component: {fileID: 1757822840}
   m_Layer: 8
-  m_Name: Cube (4)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -53479,8 +53487,8 @@ Transform:
   m_GameObject: {fileID: 1757822838}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.5, y: 8, z: 22}
-  m_LocalScale: {x: 1, y: 1, z: 10}
+  m_LocalPosition: {x: -10.5, y: 11, z: 22}
+  m_LocalScale: {x: 1, y: 5, z: 10}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -54287,7 +54295,7 @@ GameObject:
   - component: {fileID: 1780342139}
   - component: {fileID: 1780342138}
   m_Layer: 8
-  m_Name: Cube (36)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -54302,8 +54310,8 @@ Transform:
   m_GameObject: {fileID: 1780342136}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18, y: 8, z: 16.5}
-  m_LocalScale: {x: 14, y: 1, z: 1}
+  m_LocalPosition: {x: 18, y: 11, z: 16.5}
+  m_LocalScale: {x: 14, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -55378,7 +55386,7 @@ GameObject:
   - component: {fileID: 1806031836}
   - component: {fileID: 1806031835}
   m_Layer: 8
-  m_Name: Cube (43)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55393,8 +55401,8 @@ Transform:
   m_GameObject: {fileID: 1806031833}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7, y: 8, z: 10.5}
-  m_LocalScale: {x: 28, y: 1, z: 1}
+  m_LocalPosition: {x: 7, y: 11, z: 10.5}
+  m_LocalScale: {x: 28, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -55727,7 +55735,7 @@ GameObject:
   - component: {fileID: 1823165960}
   - component: {fileID: 1823165959}
   m_Layer: 8
-  m_Name: Cube (24)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -55742,8 +55750,8 @@ Transform:
   m_GameObject: {fileID: 1823165957}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.5, y: 8, z: 30}
-  m_LocalScale: {x: 1, y: 1, z: 2}
+  m_LocalPosition: {x: 4.5, y: 11, z: 30}
+  m_LocalScale: {x: 1, y: 5, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -58666,7 +58674,7 @@ GameObject:
   - component: {fileID: 1899078049}
   - component: {fileID: 1899078048}
   m_Layer: 8
-  m_Name: Cube (28)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58681,8 +58689,8 @@ Transform:
   m_GameObject: {fileID: 1899078046}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10, y: 8, z: 10.5}
-  m_LocalScale: {x: 2, y: 1, z: 1}
+  m_LocalPosition: {x: -10, y: 11, z: 10.5}
+  m_LocalScale: {x: 2, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -60925,7 +60933,7 @@ GameObject:
   - component: {fileID: 1965507844}
   - component: {fileID: 1965507843}
   m_Layer: 8
-  m_Name: Cube (35)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -60940,8 +60948,8 @@ Transform:
   m_GameObject: {fileID: 1965507841}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1, y: 8, z: 16.5}
-  m_LocalScale: {x: 12, y: 1, z: 1}
+  m_LocalPosition: {x: -1, y: 11, z: 16.5}
+  m_LocalScale: {x: 12, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -63419,7 +63427,7 @@ GameObject:
   - component: {fileID: 2025323616}
   - component: {fileID: 2025323615}
   m_Layer: 8
-  m_Name: Cube (62)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63434,8 +63442,8 @@ Transform:
   m_GameObject: {fileID: 2025323613}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.5, y: 8, z: -13}
-  m_LocalScale: {x: 1, y: 1, z: 8}
+  m_LocalPosition: {x: 2.5, y: 11, z: -13}
+  m_LocalScale: {x: 1, y: 5, z: 8}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
@@ -63825,7 +63833,7 @@ GameObject:
   - component: {fileID: 2031308991}
   - component: {fileID: 2031308990}
   m_Layer: 8
-  m_Name: Cube (20)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -63840,8 +63848,8 @@ Transform:
   m_GameObject: {fileID: 2031308988}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 19.5, y: 8, z: 34.5}
-  m_LocalScale: {x: 17, y: 1, z: 1}
+  m_LocalPosition: {x: 19.5, y: 11, z: 34.5}
+  m_LocalScale: {x: 17, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 625778900}
