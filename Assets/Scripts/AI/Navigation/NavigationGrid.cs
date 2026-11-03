@@ -84,7 +84,7 @@ namespace Moose {
 
             Vector3 capsuleTop = position + Vector3.up * (wardenHeight - wardenRadius);
 
-            bool blocked = Physics.CheckCapsule(capsuleBottom, capsuleTop, wardenRadius, obstacleLayer);
+            bool blocked = Physics.CheckCapsule(capsuleBottom, capsuleTop, wardenRadius, obstacleLayer, QueryTriggerInteraction.Collide);
 
             return !blocked;
         }
@@ -119,7 +119,8 @@ namespace Moose {
                 wardenRadius,
                 direction,
                 distance,
-                obstacleLayer
+                obstacleLayer,
+                QueryTriggerInteraction.Collide
             );
 
             return !blocked;
@@ -254,7 +255,7 @@ namespace Moose {
         }
 
         // DEBUG
-        /*private void OnDrawGizmos()
+        private void OnDrawGizmos()
         {
             Gizmos.DrawWireCube(transform.position, new Vector3(gridWorldSize.x, 0.1f, gridWorldSize.y));
 
@@ -272,6 +273,6 @@ namespace Moose {
 
                 Gizmos.DrawCube(node.worldPosition, Vector3.one * (nodeDiameter * 0.8f));
             }
-        }*/
+        }
     }
 }

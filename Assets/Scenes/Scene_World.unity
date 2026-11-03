@@ -5000,7 +5000,7 @@ MonoBehaviour:
     m_Bits: 128
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 320
   floorName: B1
   floorDetectionDistance: 2
 --- !u!1 &116436031
@@ -16072,7 +16072,7 @@ MonoBehaviour:
     m_Bits: 128
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 320
   floorName: Floor 2
   floorDetectionDistance: 2
 --- !u!1 &366203068
@@ -23640,7 +23640,7 @@ GameObject:
   - component: {fileID: 537248150}
   - component: {fileID: 537248149}
   - component: {fileID: 537248148}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: EvacuationTerminal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25557,6 +25557,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 590802997}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &592564582
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 592564583}
+  - component: {fileID: 592564584}
+  m_Layer: 8
+  m_Name: NavigationClearance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &592564583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592564582}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1219545072}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &592564584
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 592564582}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 2}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &595156331
 GameObject:
   m_ObjectHideFlags: 0
@@ -37896,7 +37949,7 @@ MonoBehaviour:
     m_Bits: 128
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 320
   floorName: Floor 1
   floorDetectionDistance: 2
 --- !u!1 &892443566
@@ -39458,7 +39511,7 @@ MonoBehaviour:
   hearingRange: 15
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 384
+    m_Bits: 448
 --- !u!114 &937185187
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40681,7 +40734,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 984874551}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: HidePosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48421,7 +48474,7 @@ GameObject:
   - component: {fileID: 1219545070}
   - component: {fileID: 1219545069}
   - component: {fileID: 1219545073}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: TestLocker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48521,6 +48574,7 @@ Transform:
   m_Children:
   - {fileID: 984874551}
   - {fileID: 1512700108}
+  - {fileID: 592564583}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1219545073
@@ -56813,6 +56867,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Prefab
       objectReference: {fileID: 0}
+    - target: {fileID: 3638944584932438066, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: mask.m_Bits
+      value: 328
+      objectReference: {fileID: 0}
     - target: {fileID: 7024619398667829059, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: xSensitivity
       value: 10
@@ -61054,7 +61112,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1512700108}
-  m_Layer: 6
+  m_Layer: 8
   m_Name: ReturnPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
