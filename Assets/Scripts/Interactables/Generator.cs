@@ -5,7 +5,7 @@ namespace Moose
     public class Generator : Interactable
     {
         [Header("Generator")]
-        [SerializeField] private string requiredItemID = "FuelCell";
+        [SerializeField] private string requiredItemID = "Fuel";
 
         [Header("Objective")]
         [SerializeField] private bool advancesObjective;
@@ -30,7 +30,7 @@ namespace Moose
 
             if (!inventory.HasItem(requiredItemID))
             {
-                promptMessage = "Generator requires a Fuel Cell";
+                promptMessage = "Generator requires Fuel";
                 return;
             }
 

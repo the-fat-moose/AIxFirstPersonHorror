@@ -9917,7 +9917,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.Generator
   promptMessage: 
-  requiredItemID: FuelCell
+  requiredItemID: Fuel
   advancesObjective: 1
   nextObjective: Find an Evacuation System Component
 --- !u!1001 &184308841
@@ -22417,7 +22417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
       propertyPath: nextObjective
-      value: Find a Fuel Cell
+      value: Find Fuel
       objectReference: {fileID: 0}
     - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
       propertyPath: requiredItemID
@@ -28433,7 +28433,7 @@ GameObject:
   - component: {fileID: 421653939}
   - component: {fileID: 421653938}
   m_Layer: 6
-  m_Name: FuelCell
+  m_Name: Fuel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -28452,8 +28452,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.ItemPickup
   promptMessage: 
-  itemID: FuelCell
-  itemName: Fuel Cell
+  itemID: Fuel
+  itemName: Jerry Can
   advancesObjective: 1
   nextObjective: Restore power to the facility
 --- !u!65 &421653939
