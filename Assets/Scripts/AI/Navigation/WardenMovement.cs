@@ -9,9 +9,14 @@ namespace Moose
         [SerializeField] private AStarPathfinder pathfinder;
 
         [Header("Movement")]
-        [SerializeField] private float moveSpeed = 2f;
+        [SerializeField] private float walkSpeed = 1.5f;
+        [SerializeField] private float investigateSpeed = 2f;
+        [SerializeField] private float chaseSpeed = 3.5f;
+
         [SerializeField] private float rotationSpeed = 5f;
         [SerializeField] private float waypointDistance = 0.1f;
+
+        private float moveSpeed;
 
         [Header("Close Chase")]
         [SerializeField] private float directChaseDistance = 3f;
@@ -53,6 +58,31 @@ namespace Moose
 
         [Header("DEBUG - Multi Floor Test")]
         [SerializeField] private Transform multiFloorTestTarget;
+
+        private void Awake()
+        {
+            moveSpeed = walkSpeed;
+        }
+
+        public void SetMovementSpeed(WardenState state)
+        {
+            switch (state)
+            {
+                case WardenState.Chase:
+                    moveSpeed = chaseSpeed;
+                    break;
+
+                case WardenState.Investigate:
+                    moveSpeed = investigateSpeed;
+                    break;
+
+                case WardenState.Patrol:
+                case WardenState.Search:
+                default:
+                    moveSpeed = walkSpeed;
+                    break;
+            }
+        }
 
         private void Update()
         {

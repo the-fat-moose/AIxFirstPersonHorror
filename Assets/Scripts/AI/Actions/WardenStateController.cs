@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 namespace Moose
@@ -21,19 +22,26 @@ namespace Moose
         public WardenSearch search { get; private set; }
         public WardenPatrol patrol { get; private set; }
 
+        private WardenMovement movement;
+
         private void Start()
         {
             chase = GetComponent<WardenChase>();
             search = GetComponent<WardenSearch>();
             patrol = GetComponent<WardenPatrol>();
+
+            movement = GetComponent<WardenMovement>();
+
+            if (movement != null)
+            {
+                movement.SetMovementSpeed(currentState);
+            }
         }
 
         public void ChangeState(WardenState newState)
         {
             if (currentState == newState)
                 return;
-
-            WardenMovement movement = GetComponent<WardenMovement>();
 
             if (movement != null)
             {
@@ -42,10 +50,15 @@ namespace Moose
 
             currentState = newState;
 
+            if (movement != null)
+            {
+                movement.SetMovementSpeed(currentState);
+            }
+
             Debug.Log("Warden State -> " + currentState);
         }
 
-        void Update()
+        private void Update()
         {
             if (currentState == WardenState.Chase)
             {
