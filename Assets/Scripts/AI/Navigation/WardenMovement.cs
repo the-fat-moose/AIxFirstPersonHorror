@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,7 +13,6 @@ namespace Moose
         [SerializeField] private float walkSpeed = 1.5f;
         [SerializeField] private float investigateSpeed = 2f;
         [SerializeField] private float chaseSpeed = 3.5f;
-
         [SerializeField] private float rotationSpeed = 5f;
         [SerializeField] private float waypointDistance = 0.1f;
 
@@ -30,11 +30,15 @@ namespace Moose
         private Vector3 pendingTarget;
         private bool hasPendingTarget;
 
-        // traveling between grids
+        // Traveling between grids.
         private bool traversingConnection;
         private Vector3[] connectionPath;
         private int connectionWaypoint;
         private float connectionHeightOffset;
+        private NavigationGrid connectionExitGrid;
+        private bool stopAfterConnection;
+        private bool hasDeferredDestination;
+        private Vector3 deferredDestination;
 
         private NavigationConnection pendingConnection;
         private NavigationGrid pendingConnectionFromGrid;
@@ -55,6 +59,7 @@ namespace Moose
 
         public bool IsTraversingConnection => traversingConnection;
         public bool IsMovingToConnection => movingToConnection;
+        public bool HasActiveMultiFloorRoute => hasMultiFloorDestination;
 
         [Header("DEBUG - Multi Floor Test")]
         [SerializeField] private Transform multiFloorTestTarget;
@@ -71,11 +76,9 @@ namespace Moose
                 case WardenState.Chase:
                     moveSpeed = chaseSpeed;
                     break;
-
                 case WardenState.Investigate:
                     moveSpeed = investigateSpeed;
                     break;
-
                 case WardenState.Patrol:
                 case WardenState.Search:
                 default:
@@ -86,14 +89,6 @@ namespace Moose
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Alpha7))
-            {
-                if (multiFloorTestTarget != null)
-                {
-                    MoveToMultiFloor(multiFloorTestTarget.position);
-                }
-            }
-
             if (traversingConnection)
             {
                 MoveAlongConnection();
@@ -118,46 +113,49 @@ namespace Moose
             MoveAlongPath();
         }
 
+        // During a stair traversal, use the known floor rather than guessing from height.
+        private NavigationGrid GetCurrentGrid()
+        {
+            if (traversingConnection && connectionExitGrid != null)
+                return connectionExitGrid;
+            return navigationManager.GetGridFromPosition(transform.position);
+        }
+
         public void MoveTo(Vector3 targetPosition, bool resetPath = true)
         {
+            // Finish the current stairs before planning a new route.
+            if (traversingConnection)
+            {
+                deferredDestination = targetPosition;
+                hasDeferredDestination = true;
+                return;
+            }
+
             if (resetPath)
             {
-                NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+                NavigationGrid currentGrid = GetCurrentGrid();
 
                 if (currentGrid == null)
                 {
                     Debug.LogWarning("Warden is not on a navigation grid.");
-
                     return;
                 }
 
                 path = pathfinder.FindPath(currentGrid, transform.position, targetPosition);
-
                 currentWaypoint = 0;
                 hasPendingTarget = false;
-
                 return;
             }
 
-            // When updating an existing path,
-            // remember the new target instead of replacing
-            // the path immediately.
+            // Remember the new target instead of replacing the path immediately.
             pendingTarget = targetPosition;
             hasPendingTarget = true;
         }
 
         public bool HasReachedDestination()
         {
-            // We are still completing a building-wide route.
-            if (hasMultiFloorDestination)
-                return false;
-
-            // We are still approaching a connection.
-            if (movingToConnection)
-                return false;
-
-            // We are physically traversing stairs/elevator/etc.
-            if (traversingConnection)
+            // A building-wide route or connection is still in progress.
+            if (hasMultiFloorDestination || movingToConnection || traversingConnection)
                 return false;
 
             return HasReachedCurrentPath();
@@ -177,7 +175,6 @@ namespace Moose
             }
 
             Vector3 targetPosition = path[currentWaypoint].worldPosition;
-
             targetPosition.y = transform.position.y;
 
             Vector3 direction = targetPosition - transform.position;
@@ -185,24 +182,25 @@ namespace Moose
             if (direction.magnitude <= waypointDistance)
             {
                 currentWaypoint++;
-
                 UpdatePendingPath();
-
                 return;
             }
 
-            transform.position += direction.normalized * moveSpeed * Time.deltaTime;
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
 
             if (direction.sqrMagnitude > 0.001f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
-
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             }
         }
 
         public void MoveDirectlyTo(Vector3 targetPosition)
         {
+            // Do not use direct chasing while completing a floor transition.
+            if (hasMultiFloorDestination || movingToConnection || traversingConnection)
+                return;
+
             directChase = true;
             directTarget = targetPosition;
         }
@@ -217,12 +215,11 @@ namespace Moose
             if (direction.magnitude <= waypointDistance)
                 return;
 
-            transform.position += direction.normalized * moveSpeed * Time.deltaTime;
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
 
             if (direction.sqrMagnitude > 0.001f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
-
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             }
         }
@@ -232,49 +229,53 @@ namespace Moose
             if (connection == null || fromGrid == null)
                 return;
 
+            // Prevent a second connection from interrupting the current one.
+            if (movingToConnection || traversingConnection)
+                return;
+
             Vector3 entrance = connection.GetPointForGrid(fromGrid);
 
             pendingConnection = connection;
             pendingConnectionFromGrid = fromGrid;
             movingToConnection = true;
 
-            // Use our normal A* system to reach the entrance.
+            // Use normal A* to reach the connection entrance.
             MoveTo(entrance);
         }
 
-#region Multifloor functions
+        #region Multifloor functions
 
         public void MoveToMultiFloor(Vector3 targetPosition)
         {
             if (navigationManager == null)
                 return;
 
-            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
-
-            NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
-
-            Debug.Log(
-                "MULTI FLOOR REQUEST: " +
-                "Current = " +
-                (currentGrid != null ? currentGrid.FloorName : "NULL") +
-                " | Target = " +
-                (targetGrid != null ? targetGrid.FloorName : "NULL") +
-                " | Target Position = " +
-                targetPosition
-            );
-
-            if (currentGrid == null || targetGrid == null)
+            // A new AI state may request a destination while the Warden is on stairs.
+            if (traversingConnection)
             {
+                deferredDestination = targetPosition;
+                hasDeferredDestination = true;
                 return;
             }
 
-            // Same floor: normal A* is enough
+            // Do not restart an active multi-floor route.
+            if (hasMultiFloorDestination || movingToConnection)
+                return;
+
+            NavigationGrid currentGrid = GetCurrentGrid();
+            NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
+
+            Debug.Log("MULTI FLOOR REQUEST: Current = " + (currentGrid != null ? currentGrid.FloorName : "NULL") + " | Target = " + (targetGrid != null ? targetGrid.FloorName : "NULL") + " | Target Position = " + targetPosition);
+
+            if (currentGrid == null || targetGrid == null)
+                return;
+
+            // Same floor: normal A* is enough.
             if (currentGrid == targetGrid)
             {
                 hasMultiFloorDestination = false;
                 multiFloorRoute = null;
                 multiFloorRouteIndex = 0;
-
                 MoveTo(targetPosition);
                 return;
             }
@@ -283,15 +284,12 @@ namespace Moose
 
             if (multiFloorRoute == null || multiFloorRoute.Count == 0)
             {
-                Debug.LogWarning( "No navigation route found between " + currentGrid.FloorName + " and " + targetGrid.FloorName);
-
+                Debug.LogWarning("No navigation route found between " + currentGrid.FloorName + " and " + targetGrid.FloorName);
                 return;
             }
 
             multiFloorDestination = targetPosition;
-
             destinationGrid = targetGrid;
-
             hasMultiFloorDestination = true;
             multiFloorRouteIndex = 0;
 
@@ -303,8 +301,7 @@ namespace Moose
             if (navigationManager == null)
                 return false;
 
-            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
-
+            NavigationGrid currentGrid = GetCurrentGrid();
             NavigationGrid targetGrid = navigationManager.GetGridFromPosition(targetPosition);
 
             if (currentGrid == null || targetGrid == null)
@@ -321,13 +318,12 @@ namespace Moose
                 return;
             }
 
-            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+            NavigationGrid currentGrid = GetCurrentGrid();
 
             if (currentGrid == null)
                 return;
 
             NavigationConnection nextConnection = multiFloorRoute[multiFloorRouteIndex];
-
             MoveToConnection(nextConnection, currentGrid);
         }
 
@@ -343,61 +339,62 @@ namespace Moose
             MoveTo(destination);
         }
 
-#endregion
+        #endregion
 
         private void UpdatePendingPath()
         {
             if (!hasPendingTarget)
                 return;
 
-            NavigationGrid currentGrid = navigationManager.GetGridFromPosition(transform.position);
+            NavigationGrid currentGrid = GetCurrentGrid();
 
             if (currentGrid == null)
                 return;
 
             path = pathfinder.FindPath(currentGrid, transform.position, pendingTarget);
-
             currentWaypoint = 0;
-
             hasPendingTarget = false;
         }
 
-#region Connection Movement (Stairs and Elevators)
+        #region Connection Movement (Stairs and Elevators)
 
         public void TraverseConnection(NavigationConnection connection, NavigationGrid fromGrid)
         {
-            if (connection == null)
+            if (connection == null || fromGrid == null)
+                return;
+
+            // Do not start a second traversal while one is active.
+            if (traversingConnection)
                 return;
 
             Vector3 startPoint = connection.GetPointForGrid(fromGrid);
 
-            // Ignore Y here because the Warden's pivot is naturally
-            // above the connection point.
+            // Compare horizontal distance because the Warden's pivot may be above the entrance.
             Vector2 wardenXZ = new Vector2(transform.position.x, transform.position.z);
-
             Vector2 startXZ = new Vector2(startPoint.x, startPoint.z);
-
             float distanceToEntrance = Vector2.Distance(wardenXZ, startXZ);
 
-            // The Warden must actually be at this side
-            // of the connection before traversing it.
             if (distanceToEntrance > connectionStartDistance)
             {
                 Debug.Log("Cannot traverse connection: Warden is not at " + fromGrid.FloorName + " entrance.");
-
                 return;
             }
 
             connectionPath = connection.GetTraversalPath(fromGrid);
 
-            if (connectionPath == null ||
-                connectionPath.Length == 0)
+            if (connectionPath == null || connectionPath.Length == 0)
                 return;
 
+            // Preserve the Warden's pivot height relative to the connection points.
             connectionHeightOffset = transform.position.y - startPoint.y;
+
+            // Diagnostic: check for an unexpected height offset.
+            Debug.Log($"WARDEN CONNECTION: From {fromGrid.FloorName}, Warden Y = {transform.position.y:F2}, Entrance Y = {startPoint.y:F2}, Height Offset = {connectionHeightOffset:F2}");
 
             traversingConnection = true;
             connectionWaypoint = 0;
+            connectionExitGrid = connection.GetOtherGrid(fromGrid);
+            stopAfterConnection = false;
 
             path = null;
             currentWaypoint = 0;
@@ -414,7 +411,6 @@ namespace Moose
             }
 
             NavigationConnection connection = pendingConnection;
-
             NavigationGrid fromGrid = pendingConnectionFromGrid;
 
             movingToConnection = false;
@@ -433,7 +429,6 @@ namespace Moose
             }
 
             Vector3 targetPosition = connectionPath[connectionWaypoint];
-
             targetPosition.y += connectionHeightOffset;
 
             Vector3 direction = targetPosition - transform.position;
@@ -444,12 +439,11 @@ namespace Moose
                 return;
             }
 
-            transform.position += direction.normalized * moveSpeed * Time.deltaTime;
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, moveSpeed * Time.deltaTime);
 
             if (direction.sqrMagnitude > 0.001f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(direction);
-
                 transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             }
         }
@@ -459,6 +453,39 @@ namespace Moose
             traversingConnection = false;
             connectionPath = null;
             connectionWaypoint = 0;
+            connectionHeightOffset = 0f;
+            connectionExitGrid = null;
+
+            // A state change may have canceled the old route while on the stairs.
+            if (stopAfterConnection)
+            {
+                stopAfterConnection = false;
+                hasMultiFloorDestination = false;
+                multiFloorRoute = null;
+                multiFloorRouteIndex = 0;
+                movingToConnection = false;
+                path = null;
+                currentWaypoint = 0;
+
+                if (hasDeferredDestination)
+                {
+                    Vector3 target = deferredDestination;
+                    hasDeferredDestination = false;
+                    MoveToMultiFloor(target);
+                }
+                return;
+            }
+
+            if (hasDeferredDestination)
+            {
+                Vector3 target = deferredDestination;
+                hasDeferredDestination = false;
+                hasMultiFloorDestination = false;
+                multiFloorRoute = null;
+                multiFloorRouteIndex = 0;
+                MoveToMultiFloor(target);
+                return;
+            }
 
             if (!hasMultiFloorDestination)
                 return;
@@ -474,33 +501,46 @@ namespace Moose
             FinishMultiFloorRoute();
         }
 
-#endregion
+        #endregion
 
         public void StopMovement()
         {
-            // Normal A* movement
+            // A state transition cannot strand the Warden halfway up a staircase.
+            if (traversingConnection)
+            {
+                stopAfterConnection = true;
+                hasDeferredDestination = false;
+                directChase = false;
+                hasPendingTarget = false;
+                return;
+            }
+
+            stopAfterConnection = false;
+            hasDeferredDestination = false;
+
+            // Normal A* movement.
             path = null;
             currentWaypoint = 0;
 
-            // Pending path update
+            // Pending path update.
             hasPendingTarget = false;
             pendingTarget = Vector3.zero;
 
-            // Direct chase
+            // Direct chase.
             directChase = false;
 
-            // Approaching a floor connection
+            // Approaching a floor connection.
             movingToConnection = false;
             pendingConnection = null;
             pendingConnectionFromGrid = null;
 
-            // Currently traversing a floor connection
+            // Currently traversing a floor connection.
             traversingConnection = false;
             connectionPath = null;
             connectionWaypoint = 0;
             connectionHeightOffset = 0f;
 
-            // Entire multi-floor route
+            // Entire multi-floor route.
             hasMultiFloorDestination = false;
             multiFloorRoute = null;
             multiFloorRouteIndex = 0;
