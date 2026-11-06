@@ -34,7 +34,7 @@ namespace Moose
                 motor.SetMovementEnabled(false);
 
             if (playerLook != null)
-                playerLook.ClampLook(45f, 30f);
+                playerLook.ClampLook(5f, 15f);
         }
 
         public void ExitHiding()
