@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 namespace Moose
 {
@@ -10,6 +11,15 @@ namespace Moose
         [Header("Objective")]
         [SerializeField] private bool advancesObjective;
         [SerializeField] private string nextObjective;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip startupClip;
+        [SerializeField] private AudioClip runningClip;
+        [SerializeField] private AudioClip failedClip;
+
+        [Header("Noise Loudness")]
+        [SerializeField] private float startupLoudness = 1.5f;
 
         private bool activated;
 
@@ -28,9 +38,15 @@ namespace Moose
             if (inventory == null)
                 return;
 
+            // Prevent activation if the player does not have fuel.
             if (!inventory.HasItem(requiredItemID))
             {
                 promptMessage = "Generator requires Fuel";
+
+                // Play the failed interaction sound.
+                if (audioSource != null && failedClip != null)
+                    audioSource.PlayOneShot(failedClip);
+
                 return;
             }
 
@@ -39,11 +55,16 @@ namespace Moose
 
             activated = true;
 
+            // Begin generator audio and alert the Warden.
+            StartCoroutine(PlayGeneratorAudio());
+
+            // Restore power throughout the facility.
             if (FacilityPower.Instance != null)
             {
                 FacilityPower.Instance.TurnOnPower();
             }
 
+            // Advance the player's current objective.
             if (advancesObjective && ObjectiveManager.Instance != null)
             {
                 ObjectiveManager.Instance.SetObjective(nextObjective);
@@ -61,6 +82,34 @@ namespace Moose
             else
             {
                 promptMessage = "Activate Generator";
+            }
+        }
+
+        // Plays the generator startup sound before transitioning to continuous running audio.
+        private IEnumerator PlayGeneratorAudio()
+        {
+            // Generate a noise event when the generator starts.
+            if (NoiseManager.Instance != null)
+                NoiseManager.Instance.CreateNoise(transform.position, startupLoudness);
+
+            if (audioSource == null)
+                yield break;
+
+            // Play the generator startup sound.
+            if (startupClip != null)
+            {
+                audioSource.PlayOneShot(startupClip);
+
+                // Wait for the startup sound to finish.
+                yield return new WaitForSeconds(startupClip.length);
+            }
+
+            // Begin looping the generator running sound.
+            if (runningClip != null)
+            {
+                audioSource.clip = runningClip;
+                audioSource.loop = true;
+                audioSource.Play();
             }
         }
     }
