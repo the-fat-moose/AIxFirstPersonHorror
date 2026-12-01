@@ -18,9 +18,6 @@ namespace Moose
 
         private float moveSpeed;
 
-        [Header("Close Chase")]
-        [SerializeField] private float directChaseDistance = 3f;
-
         private bool directChase;
         private Vector3 directTarget;
 
