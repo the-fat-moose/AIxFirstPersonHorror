@@ -1,4 +1,4 @@
-
+using System;
 using UnityEngine;
 
 namespace Moose
@@ -17,6 +17,9 @@ namespace Moose
         [SerializeField] private WardenState currentState = WardenState.Patrol;
 
         public WardenState CurrentState => currentState;
+
+        // Notifies subscribed components when the Warden changes states.
+        public event Action<WardenState> OnStateChanged;
 
         public WardenChase chase { get; private set; }
         public WardenSearch search { get; private set; }
@@ -43,6 +46,7 @@ namespace Moose
             if (currentState == newState)
                 return;
 
+            // Stop movement associated with the previous state.
             if (movement != null)
             {
                 movement.StopMovement();
@@ -50,12 +54,14 @@ namespace Moose
 
             currentState = newState;
 
+            // Apply the movement speed associated with the new state.
             if (movement != null)
             {
                 movement.SetMovementSpeed(currentState);
             }
 
-            Debug.Log("Warden State -> " + currentState);
+            // Notify subscribed components of the state transition.
+            OnStateChanged?.Invoke(currentState);
         }
 
         private void Update()
