@@ -253,3 +253,6 @@ MonoBehaviour:
   itemName: Jerry Can
   advancesObjective: 1
   nextObjective: Restore power to the facility
+  pickupClip: {fileID: 8300000, guid: 582c18f95bf79a047a4737d3954606de, type: 3}
+  pickupVolume: 0.5
+  pickupLoudness: 0.1

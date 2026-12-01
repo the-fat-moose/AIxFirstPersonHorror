@@ -12,6 +12,13 @@ namespace Moose
         [SerializeField] private bool advancesObjective;
         [SerializeField] private string nextObjective;
 
+        [Header("Audio")]
+        [SerializeField] private AudioClip pickupClip;
+        [SerializeField] [Range(0f, 1f)] private float pickupVolume = 0.5f;
+
+        [Header("Noise Loudness")]
+        [SerializeField] private float pickupLoudness = 0.1f;
+
         private void Start()
         {
             promptMessage = "Pick up " + itemName;
@@ -19,7 +26,7 @@ namespace Moose
 
         protected override void Interact()
         {
-            PlayerInventory inventory = FindFirstObjectByType<PlayerInventory>();
+            PlayerInventory inventory = FindAnyObjectByType<PlayerInventory>();
 
             if (inventory == null)
             {
@@ -27,13 +34,24 @@ namespace Moose
                 return;
             }
 
+            // Add the collected item to the player's inventory.
             inventory.AddItem(itemID);
 
+            // Play the pickup sound independently of the item being destroyed.
+            if (pickupClip != null)
+                AudioSource.PlayClipAtPoint(pickupClip, transform.position, pickupVolume);
+
+            // Generate a small noise event for the Warden.
+            if (NoiseManager.Instance != null)
+                NoiseManager.Instance.CreateNoise(transform.position, pickupLoudness);
+
+            // Advance the player's current objective.
             if (advancesObjective && ObjectiveManager.Instance != null)
             {
                 ObjectiveManager.Instance.SetObjective(nextObjective);
             }
 
+            // Remove the collected item from the facility.
             Destroy(gameObject);
         }
     }

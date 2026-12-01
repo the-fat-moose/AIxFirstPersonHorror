@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 namespace Moose
 {
@@ -10,6 +11,15 @@ namespace Moose
         [Header("Objective")]
         [SerializeField] private bool advancesObjective;
         [SerializeField] private string nextObjective;
+
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip repairClip;
+        [SerializeField] private AudioClip activationClip;
+        [SerializeField] private AudioClip failedClip;
+
+        [Header("Noise Loudness")]
+        [SerializeField] private float activationLoudness = 0.8f;
 
         private bool systemActivated;
 
@@ -29,6 +39,11 @@ namespace Moose
             if (FacilityPower.Instance == null || !FacilityPower.Instance.HasPower)
             {
                 promptMessage = "No Power";
+
+                // Play the failed interaction sound.
+                if (audioSource != null && failedClip != null)
+                    audioSource.PlayOneShot(failedClip);
+
                 return;
             }
 
@@ -41,6 +56,11 @@ namespace Moose
             if (!inventory.HasItem(requiredItemID))
             {
                 promptMessage = "Evacuation System Requires Repair";
+
+                // Play the failed interaction sound.
+                if (audioSource != null && failedClip != null)
+                    audioSource.PlayOneShot(failedClip);
+
                 return;
             }
 
@@ -49,9 +69,10 @@ namespace Moose
 
             systemActivated = true;
 
-            Debug.Log("EVACUATION SYSTEM REPAIRED");
-            Debug.Log("EVACUATION SYSTEM ACTIVATED");
+            // Play the repair and activation sounds.
+            StartCoroutine(PlayTerminalAudio());
 
+            // Advance the player's current objective.
             if (advancesObjective && ObjectiveManager.Instance != null)
             {
                 ObjectiveManager.Instance.SetObjective(nextObjective);
@@ -70,6 +91,30 @@ namespace Moose
             {
                 promptMessage = "Activate Evacuation System";
             }
+        }
+
+        // Plays the repair sound before playing the successful activation sound.
+        private IEnumerator PlayTerminalAudio()
+        {
+            // Generate a noise event for the Warden.
+            if (NoiseManager.Instance != null)
+                NoiseManager.Instance.CreateNoise(transform.position, activationLoudness);
+
+            if (audioSource == null)
+                yield break;
+
+            // Play the component installation sound.
+            if (repairClip != null)
+            {
+                audioSource.PlayOneShot(repairClip);
+
+                // Wait for the repair sound to finish.
+                yield return new WaitForSeconds(repairClip.length);
+            }
+
+            // Play the successful system activation sound.
+            if (activationClip != null)
+                audioSource.PlayOneShot(activationClip);
         }
     }
 }

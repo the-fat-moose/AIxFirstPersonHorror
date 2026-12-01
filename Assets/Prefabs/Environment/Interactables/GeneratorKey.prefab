@@ -131,6 +131,9 @@ MonoBehaviour:
   itemName: Generator Key
   advancesObjective: 1
   nextObjective: Unlock the Generator room
+  pickupClip: {fileID: 8300000, guid: 582c18f95bf79a047a4737d3954606de, type: 3}
+  pickupVolume: 0.5
+  pickupLoudness: 0.1
 --- !u!1001 &7977055424626485812
 PrefabInstance:
   m_ObjectHideFlags: 0
