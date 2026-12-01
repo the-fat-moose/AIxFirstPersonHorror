@@ -28,6 +28,10 @@ namespace Moose {
 
         private bool movementEnabled = true;
 
+        public bool IsCrouching => crouching;
+        public bool IsSprinting => sprinting;
+        public bool MovementEnabled => movementEnabled;
+
         private void Start()
         {
             controller = GetComponent<CharacterController>();
@@ -42,24 +46,30 @@ namespace Moose {
 
         // receive inputs from InputManager.cs and apply them to the character controller
         public void ProcessMove(Vector2 input)
-        {   
+        {
             if (!movementEnabled)
                 return;
-            
-            // Apply Movement
+
+            // Calculate horizontal movement based on player input.
             Vector3 moveDirection = Vector3.zero;
             moveDirection.x = input.x;
             moveDirection.z = input.y;
 
-            controller.Move(transform.TransformDirection(moveDirection) * speed * Time.deltaTime);
+            // Convert local movement into world-space movement.
+            Vector3 horizontalMovement = transform.TransformDirection(moveDirection) * speed;
 
-            // Apply Gravity
+            // Apply gravity to the player's vertical velocity.
             playerVelocity.y += gravity * Time.deltaTime;
 
+            // Maintain contact with the ground while grounded.
             if (isGrounded && playerVelocity.y < 0)
                 playerVelocity.y = -2f;
-            
-            controller.Move(playerVelocity * Time.deltaTime);
+
+            // Combine horizontal and vertical movement into a single movement vector.
+            Vector3 finalMovement = horizontalMovement + playerVelocity;
+
+            // Apply movement once to preserve both horizontal and vertical velocity.
+            controller.Move(finalMovement * Time.deltaTime);
         }
 
         public void Jump()
