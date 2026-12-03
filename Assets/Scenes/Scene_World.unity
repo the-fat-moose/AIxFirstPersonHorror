@@ -9979,7 +9979,7 @@ MonoBehaviour:
   gridWorldSize: {x: 85, y: 85}
   nodeRadius: 0.25
   wardenRadius: 0.4
-  wardenHeight: 2
+  wardenHeight: 2.5
   walkableLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -39236,7 +39236,7 @@ MonoBehaviour:
   gridWorldSize: {x: 85, y: 85}
   nodeRadius: 0.25
   wardenRadius: 0.4
-  wardenHeight: 2
+  wardenHeight: 2.5
   walkableLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -88980,7 +88980,7 @@ MonoBehaviour:
   gridWorldSize: {x: 85, y: 85}
   nodeRadius: 0.25
   wardenRadius: 0.4
-  wardenHeight: 2
+  wardenHeight: 2.5
   walkableLayer:
     serializedVersion: 2
     m_Bits: 128
@@ -98119,9 +98119,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 2.5
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 0.25, z: 0}
 --- !u!23 &937185182
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -103798,6 +103798,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9000000, guid: 73ffbc06802a247cfb1b26f4ee67eba8, type: 3}
     - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -103836,6 +103848,10 @@ PrefabInstance:
     - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1114260476483171701, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3474912639195027338, guid: 7ae956b4f54394e80818898d8f4d30c6, type: 3}
       propertyPath: MaxDistance
