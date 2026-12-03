@@ -4,6 +4,13 @@ namespace Moose
 {
     public class PlayerHiding : MonoBehaviour
     {
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip enterClip;
+        [SerializeField] private AudioClip exitClip;
+        [SerializeField] private float enterVolume = 0.5f;
+        [SerializeField] private float exitVolume = 0.5f;
+
         private CharacterController controller;
         private PlayerMotor motor;
         private PlayerLook playerLook;
@@ -35,6 +42,10 @@ namespace Moose
 
             if (playerLook != null)
                 playerLook.ClampLook(5f, 15f);
+
+            // Play the locker entry sound.
+            if (audioSource != null && enterClip != null)
+                audioSource.PlayOneShot(enterClip, enterVolume);
         }
 
         public void ExitHiding()
@@ -53,6 +64,10 @@ namespace Moose
 
             if (playerLook != null)
                 playerLook.RemoveLookClamp();
+
+            // Play the locker exit sound.
+            if (audioSource != null && exitClip != null)
+                audioSource.PlayOneShot(exitClip, exitVolume);
         }
 
         private void MovePlayerTo(Transform target)
