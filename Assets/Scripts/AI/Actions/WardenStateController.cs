@@ -64,6 +64,35 @@ namespace Moose
             OnStateChanged?.Invoke(currentState);
         }
 
+        // Permanently stop Warden behavior when the game ends.
+        public void Shutdown()
+        {
+            // Disable AI components to prevent further movement requests.
+            GetComponent<WardenPatrol>().enabled = false;
+            GetComponent<WardenInvestigate>().enabled = false;
+            GetComponent<WardenChase>().enabled = false;
+            GetComponent<WardenSearch>().enabled = false;
+            GetComponent<WardenPerception>().enabled = false;
+            GetComponent<WardenCapture>().enabled = false;
+            GetComponent<WardenDoorInteraction>().enabled = false;
+
+            // Stop movement immediately, including during stair traversal.
+            if (movement != null)
+            {
+                movement.StopMovement();
+                movement.enabled = false;
+            }
+
+            // Stop detection, chase, and search audio.
+            WardenStateAudio stateAudio = GetComponent<WardenStateAudio>();
+
+            if (stateAudio != null)
+                stateAudio.Shutdown();
+
+            // Disable further state processing.
+            enabled = false;
+        }
+
         private void Update()
         {
             if (currentState == WardenState.Chase)

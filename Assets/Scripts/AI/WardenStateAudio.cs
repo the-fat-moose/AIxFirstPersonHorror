@@ -86,6 +86,20 @@ namespace Moose
                 ambienceSource.Stop();
         }
 
+        // Stop all state-related audio when the game ends.
+        public void Shutdown()
+        {
+            if (stateController != null)
+                stateController.OnStateChanged -= HandleStateChanged;
+
+            if (cueSource != null)
+                cueSource.Stop();
+
+            StopAmbience();
+
+            enabled = false;
+        }
+
         private void OnDestroy()
         {
             // Unsubscribe from the state transition event.

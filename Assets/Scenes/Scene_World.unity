@@ -97775,6 +97775,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1091879177356036514, guid: 3233452e599974c469ae9b11ab02290c, type: 3}
   m_PrefabInstance: {fileID: 936992198}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &937185188 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7516692377960688728, guid: bc5cce46eef74d947aec3c69ad580a27, type: 3}
+  m_PrefabInstance: {fileID: 42304424739606390}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51fbe3a77cb592c428946f4a098d5e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenStateController
 --- !u!1 &937297341
 GameObject:
   m_ObjectHideFlags: 0
@@ -108367,6 +108378,7 @@ MonoBehaviour:
   playerLook: {fileID: 1948099452}
   playerInteract: {fileID: 1948099451}
   inputManager: {fileID: 1948099454}
+  wardenStateController: {fileID: 937185188}
   fadePanel: {fileID: 1340504638}
   fadeDuration: 1.5
   blackScreenDuration: 1

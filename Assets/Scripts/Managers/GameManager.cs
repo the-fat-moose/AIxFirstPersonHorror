@@ -14,6 +14,9 @@ namespace Moose
         [SerializeField] private PlayerInteract playerInteract;
         [SerializeField] private InputManager inputManager;
 
+        [Header("Warden")]
+        [SerializeField] private WardenStateController wardenStateController;
+
         [Header("Death")]
         [SerializeField] private CanvasGroup fadePanel;
         [SerializeField] private float fadeDuration = 1.5f;
@@ -45,6 +48,10 @@ namespace Moose
 
             DisablePlayerControls();
 
+            // Stop all Warden movement and AI behavior.
+            if (wardenStateController != null)
+                wardenStateController.Shutdown();
+
             StartCoroutine(DeathSequence());
         }
 
@@ -57,6 +64,10 @@ namespace Moose
             GameWon = true;
 
             DisablePlayerControls();
+
+            // Stop all Warden movement and AI behavior.
+            if (wardenStateController != null)
+                wardenStateController.Shutdown();
 
             StartCoroutine(WinSequence());
         }
@@ -114,7 +125,11 @@ namespace Moose
                 inputManager.enabled = false;
 
             if (playerMotor != null)
+            {
+                // Prevent further movement and footstep generation.
+                playerMotor.SetMovementEnabled(false);
                 playerMotor.enabled = false;
+            }
 
             if (playerLook != null)
                 playerLook.enabled = false;
