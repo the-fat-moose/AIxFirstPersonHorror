@@ -5177,6 +5177,7 @@ Transform:
   - {fileID: 421653942}
   - {fileID: 1674946370}
   - {fileID: 1990081262}
+  - {fileID: 1452344604}
   - {fileID: 2141445790}
   - {fileID: 184305674}
   - {fileID: 537248152}
@@ -129394,6 +129395,12 @@ MonoBehaviour:
   - objectiveID: RepairTerminal
     objectiveText: Repair Terminal
     completed: 0
+  - objectiveID: FindFlashDrive
+    objectiveText: Retrieve the Authorization Flash Drive
+    completed: 0
+  - objectiveID: AuthorizeEvacuation
+    objectiveText: Authorize Evacuation
+    completed: 0
   - objectiveID: EscapeFacility
     objectiveText: Escape the Facility
     completed: 0
@@ -144506,6 +144513,68 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451353963}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1452344603
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 54183051}
+    m_Modifications:
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3.8331869
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.458
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -10.58472
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.94768405
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.31920987
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -37.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8344949590648343804, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+      propertyPath: m_Name
+      value: FlashDrive
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+--- !u!4 &1452344604 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2869570298317104522, guid: 1ce375a237093ae4cb6974c1c98965ef, type: 3}
+  m_PrefabInstance: {fileID: 1452344603}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1453315176
 PrefabInstance:
   m_ObjectHideFlags: 0

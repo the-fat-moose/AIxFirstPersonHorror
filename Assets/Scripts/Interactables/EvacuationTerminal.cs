@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 namespace Moose
 {
@@ -8,9 +7,13 @@ namespace Moose
         [Header("Repair")]
         [SerializeField] private string requiredItemID = "EvacuationComponent";
 
+        [Header("Authorization")]
+        [SerializeField] private string requiredFlashDriveID = "AuthorizationFlashDrive";
+
         [Header("Objective")]
         [SerializeField] private bool completesObjective;
         [SerializeField] private string objectiveID;
+        [SerializeField] private string authorizationObjectiveID = "AuthorizeEvacuation";
 
         [Header("Audio")]
         [SerializeField] private AudioSource audioSource;
@@ -21,6 +24,7 @@ namespace Moose
         [Header("Noise Loudness")]
         [SerializeField] private float activationLoudness = 0.8f;
 
+        private bool systemRepaired;
         private bool systemActivated;
 
         public bool SystemActivated => systemActivated;
@@ -39,11 +43,7 @@ namespace Moose
             if (FacilityPower.Instance == null || !FacilityPower.Instance.HasPower)
             {
                 promptMessage = "No Power";
-
-                // Play the failed interaction sound.
-                if (audioSource != null && failedClip != null)
-                    audioSource.PlayOneShot(failedClip);
-
+                PlayFailedSound();
                 return;
             }
 
@@ -52,30 +52,52 @@ namespace Moose
             if (inventory == null)
                 return;
 
-            // Player has power, but still needs the repair component.
-            if (!inventory.HasItem(requiredItemID))
+            // Stage 1: Repair the evacuation terminal.
+            if (!systemRepaired)
             {
-                promptMessage = "Evacuation System Requires Repair";
+                if (!inventory.HasItem(requiredItemID))
+                {
+                    promptMessage = "Evacuation System Requires Repair";
+                    PlayFailedSound();
+                    return;
+                }
 
-                // Play the failed interaction sound.
-                if (audioSource != null && failedClip != null)
-                    audioSource.PlayOneShot(failedClip);
+                inventory.RemoveItem(requiredItemID);
 
+                systemRepaired = true;
+
+                // Play the repair sound and generate a noise event.
+                PlayTerminalSound(repairClip);
+
+                // Complete the terminal repair objective.
+                if (completesObjective && ObjectiveManager.Instance != null)
+                {
+                    ObjectiveManager.Instance.CompleteObjective(objectiveID);
+                }
+
+                UpdatePrompt();
                 return;
             }
 
-            // Install the component.
-            inventory.RemoveItem(requiredItemID);
+            // Stage 2: Authorize evacuation using the flash drive.
+            if (!inventory.HasItem(requiredFlashDriveID))
+            {
+                promptMessage = "Authorization Flash Drive Required";
+                PlayFailedSound();
+                return;
+            }
+
+            inventory.RemoveItem(requiredFlashDriveID);
 
             systemActivated = true;
 
-            // Play the repair and activation sounds.
-            StartCoroutine(PlayTerminalAudio());
+            // Play the activation sound and generate a noise event.
+            PlayTerminalSound(activationClip);
 
-            // Complete the evacuation terminal repair objective.
-            if (completesObjective && ObjectiveManager.Instance != null)
+            // Complete the evacuation authorization objective.
+            if (ObjectiveManager.Instance != null)
             {
-                ObjectiveManager.Instance.CompleteObjective(objectiveID);
+                ObjectiveManager.Instance.CompleteObjective(authorizationObjectiveID);
             }
 
             UpdatePrompt();
@@ -87,34 +109,31 @@ namespace Moose
             {
                 promptMessage = "Evacuation System Online";
             }
+            else if (systemRepaired)
+            {
+                promptMessage = "Authorize Evacuation";
+            }
             else
             {
-                promptMessage = "Activate Evacuation System";
+                promptMessage = "Repair Evacuation System";
             }
         }
 
-        // Plays the repair sound before playing the successful activation sound.
-        private IEnumerator PlayTerminalAudio()
+        // Play a successful interaction sound and alert the Warden.
+        private void PlayTerminalSound(AudioClip clip)
         {
-            // Generate a noise event for the Warden.
             if (NoiseManager.Instance != null)
                 NoiseManager.Instance.CreateNoise(transform.position, activationLoudness);
 
-            if (audioSource == null)
-                yield break;
+            if (audioSource != null && clip != null)
+                audioSource.PlayOneShot(clip);
+        }
 
-            // Play the component installation sound.
-            if (repairClip != null)
-            {
-                audioSource.PlayOneShot(repairClip);
-
-                // Wait for the repair sound to finish.
-                yield return new WaitForSeconds(repairClip.length);
-            }
-
-            // Play the successful system activation sound.
-            if (activationClip != null)
-                audioSource.PlayOneShot(activationClip);
+        // Play the failed interaction sound without generating AI noise.
+        private void PlayFailedSound()
+        {
+            if (audioSource != null && failedClip != null)
+                audioSource.PlayOneShot(failedClip);
         }
     }
 }
