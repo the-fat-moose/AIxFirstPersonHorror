@@ -11,6 +11,7 @@ namespace Moose
         [SerializeField] private float pathUpdateInterval = 0.5f;
         [SerializeField] private float minimumTargetMovement = 1f;
         [SerializeField] private float directChaseDistance = 5f;
+        [SerializeField] private float lostSightTrackingDuration = 5f;
 
         private WardenMovement movement;
         private WardenPerception perception;
@@ -24,6 +25,7 @@ namespace Moose
         private bool hasRequestedLastSeenPath;
         private bool wasPlayerVisible;
         private bool wasUsingFloorConnection;
+        private float lostSightTimer;
 
         private void Start()
         {
@@ -46,72 +48,99 @@ namespace Moose
             bool justFinishedConnection = wasUsingFloorConnection && !usingFloorConnection;
             wasUsingFloorConnection = usingFloorConnection;
 
-            if (!perception.PlayerVisible)
+            bool playerVisible = perception.PlayerVisible;
+
+            // Reset the tracking timer whenever the player is visible.
+            if (playerVisible)
             {
-                if (wasPlayerVisible && hasLastSeenPosition)
+                lostSightTimer = 0f;
+                isPursuingLastSeenPosition = false;
+                hasRequestedLastSeenPath = false;
+            }
+            else
+            {
+                // Stop direct movement when line of sight is broken.
+                if (wasPlayerVisible)
                 {
                     movement.StopDirectChase();
-                    isPursuingLastSeenPosition = true;
-                    hasRequestedLastSeenPath = false;
-                    Debug.Log("CHASE LOST PLAYER. Last seen position: " + lastSeenPosition);
+                    pathUpdateTimer = pathUpdateInterval;
+
+                    Debug.Log("CHASE: Player lost. Beginning timed pursuit.");
                 }
 
-                wasPlayerVisible = false;
+                lostSightTimer += Time.deltaTime;
+            }
 
-                // If the player was lost on the stairs, wait for the connection to finish.
-                // Then issue the last-seen route once instead of abandoning the chase.
-                if (isPursuingLastSeenPosition && !hasRequestedLastSeenPath && !usingFloorConnection)
+            bool justLostVisibility = wasPlayerVisible && !playerVisible;
+            wasPlayerVisible = playerVisible;
+
+            // Track the player while visible or during the tracking window.
+            bool canTrackPlayer = playerVisible || (lostSightTimer < lostSightTrackingDuration && !perception.PlayerIsHiding && !isPursuingLastSeenPosition);
+
+            if (canTrackPlayer)
+            {
+                lastSeenPosition = player.position;
+                hasLastSeenPosition = true;
+            }
+            else
+            {
+                // Tracking has expired or the player has successfully hidden.
+                if (!isPursuingLastSeenPosition)
+                {
+                    movement.StopDirectChase();
+
+                    isPursuingLastSeenPosition = true;
+                    hasRequestedLastSeenPath = false;
+
+                    Debug.Log("CHASE: Tracking ended. Pursuing final position: " + lastSeenPosition);
+                }
+
+                // Finish any active floor connection before requesting the final path.
+                if (hasLastSeenPosition && !hasRequestedLastSeenPath && !usingFloorConnection)
                 {
                     movement.MoveToMultiFloor(lastSeenPosition);
                     hasRequestedLastSeenPath = true;
                 }
+
                 return;
             }
 
-            wasPlayerVisible = true;
-            isPursuingLastSeenPosition = false;
-            hasRequestedLastSeenPath = false;
+            bool sameFloor = !movement.IsTargetOnDifferentFloor(lastSeenPosition);
+            float distanceToPlayer = Vector3.Distance(transform.position, lastSeenPosition);
 
-            // Player is visible, so remember their current position.
-            lastSeenPosition = player.position;
-            hasLastSeenPosition = true;
-
-            bool sameFloor = !movement.IsTargetOnDifferentFloor(player.position);
-            float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-
-            // Finish the current connection before switching to direct chase or A*.
+            // Finish the current floor connection before updating the path.
             if (usingFloorConnection)
             {
                 movement.StopDirectChase();
                 return;
             }
 
-            // Direct chasing is only allowed on the same floor.
-            if (sameFloor && distanceToPlayer <= directChaseDistance)
+            // Direct chase requires visibility and a shared floor.
+            if (playerVisible && sameFloor && distanceToPlayer <= directChaseDistance)
             {
-                movement.MoveDirectlyTo(player.position);
+                movement.MoveDirectlyTo(lastSeenPosition);
                 return;
             }
 
             movement.StopDirectChase();
-            pathUpdateTimer += Time.deltaTime;
-            float targetMovement = Vector3.Distance(player.position, lastTargetPosition);
 
-            // Always request a fresh path after a floor connection, even if the player stood still.
-            if (justFinishedConnection || (pathUpdateTimer >= pathUpdateInterval && targetMovement >= minimumTargetMovement))
+            pathUpdateTimer += Time.deltaTime;
+
+            float targetMovement = Vector3.Distance(lastSeenPosition, lastTargetPosition);
+
+            // Update the path periodically or immediately after losing visibility.
+            if (justLostVisibility || justFinishedConnection || (pathUpdateTimer >= pathUpdateInterval && (targetMovement >= minimumTargetMovement || movement.HasReachedDestination())))
             {
                 pathUpdateTimer = 0f;
-                lastTargetPosition = player.position;
+                lastTargetPosition = lastSeenPosition;
 
                 if (!sameFloor)
                 {
-                    Debug.Log("CHASE: Visible player is on another floor.");
-                    movement.MoveToMultiFloor(player.position);
+                    movement.MoveToMultiFloor(lastSeenPosition);
                 }
                 else
                 {
-                    // After a connection, start a new path; otherwise retain normal chase repathing.
-                    movement.MoveTo(player.position, justFinishedConnection);
+                    movement.MoveTo(lastSeenPosition, justFinishedConnection || justLostVisibility);
                 }
             }
         }
@@ -121,22 +150,21 @@ namespace Moose
             if (player == null)
                 return;
 
+            // Reset chase timers.
             pathUpdateTimer = 0f;
+            lostSightTimer = 0f;
+
+            // Reset tracked positions.
             lastTargetPosition = player.position;
+            lastSeenPosition = player.position;
+            hasLastSeenPosition = true;
+
+            // Reset pursuit flags.
             isPursuingLastSeenPosition = false;
             hasRequestedLastSeenPath = false;
-            wasUsingFloorConnection = movement.HasActiveMultiFloorRoute || movement.IsMovingToConnection || movement.IsTraversingConnection;
+            wasPlayerVisible = perception.PlayerVisible;
 
-            if (perception.PlayerVisible)
-            {
-                wasPlayerVisible = true;
-                lastSeenPosition = player.position;
-                hasLastSeenPosition = true;
-            }
-            else
-            {
-                wasPlayerVisible = false;
-            }
+            wasUsingFloorConnection = movement.HasActiveMultiFloorRoute || movement.IsMovingToConnection || movement.IsTraversingConnection;
 
             // Select the appropriate navigation system for the player's floor.
             if (movement.IsTargetOnDifferentFloor(player.position))
@@ -157,11 +185,11 @@ namespace Moose
 
         public bool HasReachedLastSeenPosition()
         {
-            // Do not enter Search until the last-seen path was actually requested.
-            bool reached = isPursuingLastSeenPosition && hasRequestedLastSeenPath && movement.HasReachedDestination();
+            // Only begin searching after tracking has ended and the final destination has been reached.
+            bool reached = !perception.PlayerVisible && isPursuingLastSeenPosition && hasRequestedLastSeenPath && movement.HasReachedDestination();
 
             if (reached)
-                Debug.Log("CHASE: Reached last seen position.");
+                Debug.Log("CHASE: Reached final tracked position.");
 
             return reached;
         }

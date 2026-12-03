@@ -24,6 +24,7 @@ namespace Moose
 
         private bool playerVisible;
         public bool PlayerVisible => playerVisible;
+        public bool PlayerIsHiding => playerHiding != null && playerHiding.IsHiding;
 
         private WardenStateController stateController;
         private WardenInvestigate investigate;
@@ -53,7 +54,7 @@ namespace Moose
                 playerHiding = player.GetComponent<PlayerHiding>();
             }
 
-            if (playerHiding != null && playerHiding.IsHiding)
+            if (PlayerIsHiding)
             {
                 playerVisible = false;
                 return;

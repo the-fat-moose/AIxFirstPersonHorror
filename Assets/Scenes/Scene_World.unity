@@ -98317,9 +98317,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenChase
   player: {fileID: 700005278}
-  pathUpdateInterval: 0.2
-  minimumTargetMovement: 0.5
+  pathUpdateInterval: 0.5
+  minimumTargetMovement: 1
   directChaseDistance: 5
+  lostSightTrackingDuration: 5
 --- !u!114 &937185191
 MonoBehaviour:
   m_ObjectHideFlags: 0
