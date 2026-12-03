@@ -134,8 +134,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.8980392, g: 0.92941177, b: 0.9490196, a: 1}
-  m_Intensity: 2.5
-  m_Range: 10
+  m_Intensity: 1.5
+  m_Range: 6
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -226,6 +226,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2767786135686445884}
+  - component: {fileID: 4827590837387582763}
   m_Layer: 0
   m_Name: FluorescentLight_Bar
   m_TagString: Untagged
@@ -252,6 +253,27 @@ Transform:
   - {fileID: 6929874159950555885}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4827590837387582763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3409586831845718295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1078c41c428663243ad7d3edd30cabac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Moose.FacilityLight
+  lightMode: 1
+  pointLight: {fileID: 1507355950424933634}
+  emergencyIntensityMultiplier: 0.35
+  emissiveRenderers:
+  - {fileID: 101982236800575171}
+  - {fileID: 6266297038944853829}
+  poweredMaterial: {fileID: 2100000, guid: c871159113cafb042ada0e04e590a817, type: 2}
+  emergencyMaterial: {fileID: 2100000, guid: 1d12a48f95862474b973c07f4518a8cd, type: 2}
+  unpoweredMaterial: {fileID: 2100000, guid: e967135a618535142b51baefa8203d91, type: 2}
 --- !u!1 &4716754450413504282
 GameObject:
   m_ObjectHideFlags: 0

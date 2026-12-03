@@ -9,6 +9,7 @@ namespace Moose {
 
         private PlayerMotor motor;
         private PlayerLook look;
+        private PlayerFlashlight flashlight;
 
         private void Awake()
         {
@@ -17,6 +18,7 @@ namespace Moose {
 
             motor = GetComponent<PlayerMotor>();
             look = GetComponent<PlayerLook>();
+            flashlight = GetComponent<PlayerFlashlight>();
 
             // subscribe to the jump action
             gameplayActions.Jump.performed += ctx => motor.Jump();
@@ -24,6 +26,8 @@ namespace Moose {
             gameplayActions.Crouch.performed += ctx => motor.Crouch();
             // subscribe to the sprint action
             gameplayActions.Sprint.performed += ctx => motor.Sprint();
+            // Subscribe to the flashlight toggle action.
+            gameplayActions.Flashlight.performed += ctx => flashlight?.ToggleFlashlight();
         }
 
         private void OnEnable()

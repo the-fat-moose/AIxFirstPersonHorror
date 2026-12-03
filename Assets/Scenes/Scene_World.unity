@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientSkyColor: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
   m_HaloStrength: 0.5
@@ -395,6 +395,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1343,6 +1347,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (22)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6379,6 +6387,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12710,6 +12722,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (34)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18357,6 +18373,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26755,6 +26775,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26811,6 +26835,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28647,6 +28675,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36389,6 +36421,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41100,6 +41136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -41807,6 +41847,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (23)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46396,6 +46440,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -46968,6 +47016,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51604,6 +51656,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (37)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52979,6 +53035,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (21)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -61180,6 +61240,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61319,6 +61383,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -77358,6 +77426,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -81313,6 +81385,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -82730,6 +82806,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (12)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -88820,6 +88900,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -89775,6 +89859,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (8)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -91200,6 +91288,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (14)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -91606,6 +91698,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (15)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -99523,6 +99619,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -100043,6 +100143,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -111729,6 +111833,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (18)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -112481,6 +112589,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -117633,6 +117745,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -121656,6 +121772,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -133987,6 +134107,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (13)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -134364,6 +134488,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (23)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -134551,6 +134679,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -134849,6 +134981,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (10)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -136028,6 +136164,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -136864,6 +137004,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -137210,6 +137354,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: d657086e547463944b94de12045b4758, type: 3}
       propertyPath: m_Name
       value: FluorescentLight_Bar (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -138860,6 +139008,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (31)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -139922,6 +140074,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -142900,6 +143056,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -144294,6 +144454,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (11)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -158083,6 +158247,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -158575,6 +158743,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (28)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -161421,6 +161593,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -162669,6 +162845,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -167261,6 +167441,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -169755,6 +169939,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (12)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -171424,6 +171612,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (30)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -178694,6 +178886,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -179365,6 +179561,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (27)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -181110,6 +181310,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (25)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -183071,6 +183275,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (32)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -186625,6 +186833,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -187295,6 +187507,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (20)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -188929,6 +189145,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (16)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -196231,6 +196451,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight_Bar (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 4827590837387582763, guid: d657086e547463944b94de12045b4758, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -199574,6 +199798,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -200479,6 +200707,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (35)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -211580,6 +211812,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FluorescentLight (15)
       objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -213798,6 +214034,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -219443,6 +219683,10 @@ PrefabInstance:
     - target: {fileID: 3409586831845718295, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
       propertyPath: m_Name
       value: FluorescentLight
+      objectReference: {fileID: 0}
+    - target: {fileID: 8989135897158522609, guid: 73b5cde8f28f74b4aacbac6386d05625, type: 3}
+      propertyPath: lightMode
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
