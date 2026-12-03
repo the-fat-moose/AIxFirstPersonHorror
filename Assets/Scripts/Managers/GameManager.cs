@@ -22,6 +22,11 @@ namespace Moose
         [SerializeField] private float fadeDuration = 1.5f;
         [SerializeField] private float blackScreenDuration = 1f;
 
+        [Header("Capture Audio")]
+        [SerializeField] private AudioSource captureAudioSource;
+        [SerializeField] private AudioClip captureClip;
+        [SerializeField] private float captureVolume = 0.8f;
+
         [Header("Win")]
         [SerializeField] private GameObject winText;
 
@@ -51,6 +56,10 @@ namespace Moose
             // Stop all Warden movement and AI behavior.
             if (wardenStateController != null)
                 wardenStateController.Shutdown();
+
+            // Play the capture sound after stopping pursuit audio.
+            if (captureAudioSource != null && captureClip != null)
+                captureAudioSource.PlayOneShot(captureClip, captureVolume);
 
             StartCoroutine(DeathSequence());
         }
