@@ -9,8 +9,8 @@ namespace Moose
         [SerializeField] private string requiredItemID = "Fuel";
 
         [Header("Objective")]
-        [SerializeField] private bool advancesObjective;
-        [SerializeField] private string nextObjective;
+        [SerializeField] private bool completesObjective;
+        [SerializeField] private string objectiveID;
 
         [Header("Audio")]
         [SerializeField] private AudioSource audioSource;
@@ -64,10 +64,10 @@ namespace Moose
                 FacilityPower.Instance.TurnOnPower();
             }
 
-            // Advance the player's current objective.
-            if (advancesObjective && ObjectiveManager.Instance != null)
+            // Complete the power restoration objective.
+            if (completesObjective && ObjectiveManager.Instance != null)
             {
-                ObjectiveManager.Instance.SetObjective(nextObjective);
+                ObjectiveManager.Instance.CompleteObjective(objectiveID);
             }
 
             UpdatePrompt();

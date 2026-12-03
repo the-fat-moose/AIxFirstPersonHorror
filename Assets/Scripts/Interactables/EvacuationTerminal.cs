@@ -9,8 +9,8 @@ namespace Moose
         [SerializeField] private string requiredItemID = "EvacuationComponent";
 
         [Header("Objective")]
-        [SerializeField] private bool advancesObjective;
-        [SerializeField] private string nextObjective;
+        [SerializeField] private bool completesObjective;
+        [SerializeField] private string objectiveID;
 
         [Header("Audio")]
         [SerializeField] private AudioSource audioSource;
@@ -72,10 +72,10 @@ namespace Moose
             // Play the repair and activation sounds.
             StartCoroutine(PlayTerminalAudio());
 
-            // Advance the player's current objective.
-            if (advancesObjective && ObjectiveManager.Instance != null)
+            // Complete the evacuation terminal repair objective.
+            if (completesObjective && ObjectiveManager.Instance != null)
             {
-                ObjectiveManager.Instance.SetObjective(nextObjective);
+                ObjectiveManager.Instance.CompleteObjective(objectiveID);
             }
 
             UpdatePrompt();

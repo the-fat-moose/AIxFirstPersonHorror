@@ -129,8 +129,8 @@ MonoBehaviour:
   promptMessage: 
   itemID: GeneratorKey
   itemName: Generator Key
-  advancesObjective: 1
-  nextObjective: Unlock the Generator room
+  completesObjective: 1
+  objectiveID: FindGeneratorKey
   pickupClip: {fileID: 8300000, guid: 582c18f95bf79a047a4737d3954606de, type: 3}
   pickupVolume: 0.5
   pickupLoudness: 0.1

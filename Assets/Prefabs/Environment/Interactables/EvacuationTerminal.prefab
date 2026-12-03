@@ -129,8 +129,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EvacuationTerminal
   promptMessage: 
   requiredItemID: EvacuationComponent
-  advancesObjective: 1
-  nextObjective: Return to Reception and escape
+  completesObjective: 1
+  objectiveID: RepairTerminal
   audioSource: {fileID: 9116004363482831145}
   repairClip: {fileID: 8300000, guid: 67be0edd21395314b85c211156c7c62e, type: 3}
   activationClip: {fileID: 8300000, guid: eafe184e26b7ff1418d67321b9f3ccec, type: 3}

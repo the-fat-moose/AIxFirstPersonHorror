@@ -16490,8 +16490,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.Generator
   promptMessage: 
   requiredItemID: Fuel
-  advancesObjective: 1
-  nextObjective: Find an Evacuation System Component
+  completesObjective: 1
+  objectiveID: RestorePower
   audioSource: {fileID: 184305676}
   startupClip: {fileID: 8300000, guid: ee0d797d8d68fbe4a92395700f7107ba, type: 3}
   runningClip: {fileID: 8300000, guid: ad50d8994c60e4945a264c1c674c4bba, type: 3}
@@ -34884,6 +34884,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 363665117}
     m_Modifications:
     - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
+      propertyPath: objectiveID
+      value: UnlockGeneratorRoom
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
       propertyPath: startsLocked
       value: 1
       objectReference: {fileID: 0}
@@ -34897,6 +34901,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
       propertyPath: advancesObjectiveOnUnlock
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
+      propertyPath: completesObjectiveOnUnlock
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4254394782330883315, guid: 59812e46dc9683a4495eb66322ad1169, type: 3}
@@ -61661,6 +61669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EscapeTrigger
   evacuationTerminal: {fileID: 537248148}
+  objectiveID: EscapeFacility
 --- !u!65 &593110757
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -64879,6 +64888,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 218618083}
     m_Modifications:
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: objectiveID
+      value: UnlockLabB
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: startsLocked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: nextObjective
+      value: Retreive the Circuit Board
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: requiredItemID
+      value: LabAccessKeycard
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: advancesObjectiveOnUnlock
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: completesObjectiveOnUnlock
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4254394782330883315, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
       propertyPath: m_Name
       value: Door_Single (1)
@@ -71387,6 +71420,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 689875396}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &689985606
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4989036260465816223, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_Name
+      value: LabAccessKeycard
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.766956
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6018198
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -19.942606
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.965926
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.2588186
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -30
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
 --- !u!1 &690010759
 GameObject:
   m_ObjectHideFlags: 0
@@ -98122,7 +98212,6 @@ MonoBehaviour:
   chaseSpeed: 6
   rotationSpeed: 5
   waypointDistance: 0.1
-  directChaseDistance: 3
   connectionStartDistance: 1.5
   navigationManager: {fileID: 475073803}
   multiFloorTestTarget: {fileID: 493498359}
@@ -129274,6 +129363,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.ObjectiveManager
   objectiveText: {fileID: 1427060722}
+  objectives:
+  - objectiveID: FindGeneratorKey
+    objectiveText: Find the Generator Room Key
+    completed: 0
+  - objectiveID: UnlockGeneratorRoom
+    objectiveText: Unlock the Generator Room
+    completed: 0
+  - objectiveID: FindFuel
+    objectiveText: Retrieve the Fuel Can
+    completed: 0
+  - objectiveID: RestorePower
+    objectiveText: Restore Power
+    completed: 0
+  - objectiveID: FindLabKeycard
+    objectiveText: Find the Laboratory Access Keycard
+    completed: 0
+  - objectiveID: UnlockLabB
+    objectiveText: Unlock Lab B
+    completed: 0
+  - objectiveID: FindCircuitBoard
+    objectiveText: Retrieve the Circuit Board
+    completed: 0
+  - objectiveID: RepairTerminal
+    objectiveText: Repair Terminal
+    completed: 0
+  - objectiveID: EscapeFacility
+    objectiveText: Escape the Facility
+    completed: 0
 --- !u!4 &1275964737
 Transform:
   m_ObjectHideFlags: 0
@@ -153964,6 +154081,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.EscapeTrigger
   evacuationTerminal: {fileID: 537248148}
+  objectiveID: EscapeFacility
 --- !u!1 &1567587143
 GameObject:
   m_ObjectHideFlags: 0
@@ -169146,6 +169264,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 218618083}
     m_Modifications:
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: objectiveID
+      value: UnlockLabB
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: startsLocked
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: nextObjective
+      value: Retreive the Circuit Board
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: requiredItemID
+      value: LabAccessKeycard
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: advancesObjectiveOnUnlock
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2775559590650296458, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
+      propertyPath: completesObjectiveOnUnlock
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4254394782330883315, guid: 3360a4a771f099a45b2c59d3e1d078ba, type: 3}
       propertyPath: m_Name
       value: Door_Single
@@ -217829,3 +217971,4 @@ SceneRoots:
   - {fileID: 227245414}
   - {fileID: 588106133}
   - {fileID: 692493873}
+  - {fileID: 689985606}

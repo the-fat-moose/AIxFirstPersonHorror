@@ -9,8 +9,8 @@ namespace Moose
         [SerializeField] private string itemName;
 
         [Header("Objective")]
-        [SerializeField] private bool advancesObjective;
-        [SerializeField] private string nextObjective;
+        [SerializeField] private bool completesObjective;
+        [SerializeField] private string objectiveID;
 
         [Header("Audio")]
         [SerializeField] private AudioClip pickupClip;
@@ -45,10 +45,10 @@ namespace Moose
             if (NoiseManager.Instance != null)
                 NoiseManager.Instance.CreateNoise(transform.position, pickupLoudness);
 
-            // Advance the player's current objective.
-            if (advancesObjective && ObjectiveManager.Instance != null)
+            // Mark the objective associated with this item as completed.
+            if (completesObjective && ObjectiveManager.Instance != null)
             {
-                ObjectiveManager.Instance.SetObjective(nextObjective);
+                ObjectiveManager.Instance.CompleteObjective(objectiveID);
             }
 
             // Remove the collected item from the facility.

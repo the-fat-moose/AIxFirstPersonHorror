@@ -18,8 +18,8 @@ namespace Moose
         [SerializeField] private string lockedMessage = "Locked";
 
         [Header("Objective")]
-        [SerializeField] private bool advancesObjectiveOnUnlock;
-        [SerializeField] private string nextObjective;
+        [SerializeField] private bool completesObjectiveOnUnlock;
+        [SerializeField] private string objectiveID;
 
         private bool isLocked;
 
@@ -78,9 +78,10 @@ namespace Moose
                 // Play the unlocking sound.
                 PlayDoorSound(unlockClip, unlockLoudness, true);
 
-                if (advancesObjectiveOnUnlock && ObjectiveManager.Instance != null)
+                // Complete the objective associated with unlocking this door.
+                if (completesObjectiveOnUnlock && ObjectiveManager.Instance != null)
                 {
-                    ObjectiveManager.Instance.SetObjective(nextObjective);
+                    ObjectiveManager.Instance.CompleteObjective(objectiveID);
                 }
             }
 
