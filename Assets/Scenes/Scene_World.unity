@@ -109245,6 +109245,7 @@ MonoBehaviour:
   fadePanel: {fileID: 1340504638}
   fadeDuration: 1.5
   blackScreenDuration: 1
+  fadeInDuration: 1.5
   captureAudioSource: {fileID: 232357328}
   captureClip: {fileID: 8300000, guid: c8f13063a16a03145accd59074767ec8, type: 3}
   captureVolume: 0.6
@@ -142465,6 +142466,10 @@ PrefabInstance:
     - target: {fileID: 3147058585483935413, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: m_AnchorMin.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328554159333445192, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
+      propertyPath: m_Alpha
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3638944584932438066, guid: 3ad37c1d49bed544898e3e190f2bcc5a, type: 3}
       propertyPath: mask.m_Bits

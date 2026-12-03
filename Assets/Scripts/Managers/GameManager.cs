@@ -22,6 +22,11 @@ namespace Moose
         [SerializeField] private float fadeDuration = 1.5f;
         [SerializeField] private float blackScreenDuration = 1f;
 
+        [Header("Scene Introduction")]
+        [SerializeField] private float fadeInDuration = 1.5f;
+
+        private Coroutine fadeInCoroutine;
+
         [Header("Capture Audio")]
         [SerializeField] private AudioSource captureAudioSource;
         [SerializeField] private AudioClip captureClip;
@@ -44,6 +49,13 @@ namespace Moose
             Instance = this;
         }
 
+        private void Start()
+        {
+            // Begin gameplay with a fade from black.
+            if (fadePanel != null && !GameOver)
+                fadeInCoroutine = StartCoroutine(FadeInSequence());
+        }
+
         public void PlayerDied()
         {
             if (GameOver)
@@ -51,6 +63,7 @@ namespace Moose
 
             GameOver = true;
 
+            StopFadeIn();
             DisablePlayerControls();
 
             // Stop all Warden movement and AI behavior.
@@ -72,6 +85,7 @@ namespace Moose
             GameOver = true;
             GameWon = true;
 
+            StopFadeIn();
             DisablePlayerControls();
 
             // Stop all Warden movement and AI behavior.
@@ -79,6 +93,38 @@ namespace Moose
                 wardenStateController.Shutdown();
 
             StartCoroutine(WinSequence());
+        }
+
+        private IEnumerator FadeInSequence()
+        {
+            // Begin with a completely black screen.
+            fadePanel.alpha = 1f;
+
+            float timer = 0f;
+
+            while (timer < fadeInDuration)
+            {
+                timer += Time.deltaTime;
+
+                // Gradually reveal the gameplay scene.
+                fadePanel.alpha = 1f - Mathf.Clamp01(timer / fadeInDuration);
+
+                yield return null;
+            }
+
+            // Ensure the fade panel is completely transparent.
+            fadePanel.alpha = 0f;
+            fadeInCoroutine = null;
+        }
+
+        private void StopFadeIn()
+        {
+            // Prevent the introductory fade from conflicting with game over sequences.
+            if (fadeInCoroutine != null)
+            {
+                StopCoroutine(fadeInCoroutine);
+                fadeInCoroutine = null;
+            }
         }
 
         private IEnumerator DeathSequence()
