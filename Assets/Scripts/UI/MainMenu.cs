@@ -9,6 +9,7 @@ namespace Moose
         {
             Time.timeScale = 1f;
             AudioListener.pause = false;
+            AudioListener.volume = PlayerPrefs.GetFloat("MasterVolume", 1f);
 
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
