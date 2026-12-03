@@ -34,6 +34,7 @@ namespace Moose
 
         [Header("Win")]
         [SerializeField] private GameObject winText;
+        [SerializeField] private float winScreenDuration = 5f;
 
         public bool GameOver { get; private set; }
         public bool GameWon { get; private set; }
@@ -172,6 +173,12 @@ namespace Moose
 
             if (winText != null)
                 winText.SetActive(true);
+
+            // Allow the player to read the escape message.
+            yield return new WaitForSecondsRealtime(winScreenDuration);
+
+            // Return to the main menu after a successful escape.
+            SceneManager.LoadScene("Scene_MainMenu");
         }
 
         private void DisablePlayerControls()
