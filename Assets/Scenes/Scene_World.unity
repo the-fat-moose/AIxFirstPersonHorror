@@ -5175,6 +5175,8 @@ Transform:
   - {fileID: 318851408}
   - {fileID: 710226984}
   - {fileID: 421653942}
+  - {fileID: 1674946370}
+  - {fileID: 1990081262}
   - {fileID: 2141445790}
   - {fileID: 184305674}
   - {fileID: 537248152}
@@ -16490,6 +16492,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Moose.Generator
   promptMessage: 
   requiredItemID: Fuel
+  requiredFuseID: ElectricalFuse
   completesObjective: 1
   objectiveID: RestorePower
   audioSource: {fileID: 184305676}
@@ -71426,7 +71429,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 54183051}
     m_Modifications:
     - target: {fileID: 4989036260465816223, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
       propertyPath: m_Name
@@ -129373,6 +129376,9 @@ MonoBehaviour:
   - objectiveID: FindFuel
     objectiveText: Retrieve the Fuel Can
     completed: 0
+  - objectiveID: FindElectricalFuse
+    objectiveText: Retrieve the Electrical Fuse
+    completed: 0
   - objectiveID: RestorePower
     objectiveText: Restore Power
     completed: 0
@@ -162780,6 +162786,72 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1673330490}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1674946369
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 54183051}
+    m_Modifications:
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.241581
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 30.572
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.3634951
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.98928833
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.14597513
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 16.788
+      objectReference: {fileID: 0}
+    - target: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8344949590648343804, guid: 85b072233ac892944880d3e201389426, type: 3}
+      propertyPath: m_Name
+      value: ElectricalFuse
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 85b072233ac892944880d3e201389426, type: 3}
+--- !u!4 &1674946370 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2869570298317104522, guid: 85b072233ac892944880d3e201389426, type: 3}
+  m_PrefabInstance: {fileID: 1674946369}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1675048893
 GameObject:
   m_ObjectHideFlags: 0
@@ -198165,6 +198237,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1987926637}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1990081262 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9178755143032536240, guid: 63ea67cc85ce99a4c8b52306b1e14da8, type: 3}
+  m_PrefabInstance: {fileID: 689985606}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1990592327
 GameObject:
   m_ObjectHideFlags: 0
@@ -217971,4 +218048,3 @@ SceneRoots:
   - {fileID: 227245414}
   - {fileID: 588106133}
   - {fileID: 692493873}
-  - {fileID: 689985606}

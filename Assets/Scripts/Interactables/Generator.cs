@@ -7,6 +7,7 @@ namespace Moose
     {
         [Header("Generator")]
         [SerializeField] private string requiredItemID = "Fuel";
+        [SerializeField] private string requiredFuseID = "ElectricalFuse";
 
         [Header("Objective")]
         [SerializeField] private bool completesObjective;
@@ -38,10 +39,20 @@ namespace Moose
             if (inventory == null)
                 return;
 
-            // Prevent activation if the player does not have fuel.
-            if (!inventory.HasItem(requiredItemID))
+            // Check whether the player has both required items.
+            bool hasFuel = inventory.HasItem(requiredItemID);
+            bool hasFuse = inventory.HasItem(requiredFuseID);
+
+            // Prevent activation if either required item is missing.
+            if (!hasFuel || !hasFuse)
             {
-                promptMessage = "Generator requires Fuel";
+                // Display the appropriate missing item message.
+                if (!hasFuel && !hasFuse)
+                    promptMessage = "Generator Requires Fuel and Electrical Fuse";
+                else if (!hasFuel)
+                    promptMessage = "Generator Requires Fuel";
+                else
+                    promptMessage = "Generator Requires Electrical Fuse";
 
                 // Play the failed interaction sound.
                 if (audioSource != null && failedClip != null)
@@ -49,6 +60,10 @@ namespace Moose
 
                 return;
             }
+
+            // Consume both items to activate the generator.
+            inventory.RemoveItem(requiredItemID);
+            inventory.RemoveItem(requiredFuseID);
 
             // Install the Fuel Cell into the generator.
             inventory.RemoveItem(requiredItemID);
