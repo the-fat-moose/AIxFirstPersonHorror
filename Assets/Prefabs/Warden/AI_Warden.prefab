@@ -769,8 +769,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Moose.WardenMovement
   pathfinder: {fileID: 0}
-  walkSpeed: 1.5
-  investigateSpeed: 2.5
+  walkSpeed: 3
+  investigateSpeed: 3.5
   chaseSpeed: 6
   rotationSpeed: 5
   waypointDistance: 0.1
